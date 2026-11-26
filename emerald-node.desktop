@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Emerald Node
+Comment=Red Queen node workspace — the breadboard. Fully offline, no browser needed.
+Exec=/home/fox/emerald-node/emerald-node
+Icon=/home/fox/.local/share/icons/hicolor/scalable/apps/emerald-node.svg
+Terminal=false
+Categories=Development;
+StartupWMClass=emerald-node

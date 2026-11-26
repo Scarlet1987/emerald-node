@@ -1,0 +1,8 @@
+# Build outputs
+/emerald-node
+src-tauri/target/
+src-tauri/gen/
+# Logs
+*.log
+# OS / editor
+.DS_Store

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Emerald Node</title>
+  <!-- Deep green field, Alice palette: #062e1d -->
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="#062e1d"/>
+  <!-- Emerald-cut gem, accent green #00914f -->
+  <polygon points="196,96 316,96 388,168 388,268 316,340 196,340 124,268 124,168" fill="#00914f"/>
+  <!-- Table facet: mint #bfeeda at low opacity -->
+  <polygon points="216,136 296,136 340,180 340,256 296,300 216,300 172,256 172,180" fill="#bfeeda" opacity="0.28"/>
+  <!-- Facet lines -->
+  <g stroke="#bfeeda" stroke-width="7" stroke-linecap="round" fill="none">
+    <line x1="256" y1="96" x2="256" y2="136"/>
+    <line x1="388" y1="168" x2="340" y2="180"/>
+    <line x1="388" y1="268" x2="340" y2="256"/>
+    <line x1="316" y1="340" x2="296" y2="300"/>
+    <line x1="196" y1="340" x2="216" y2="300"/>
+    <line x1="124" y1="268" x2="172" y2="256"/>
+    <line x1="124" y1="168" x2="172" y2="180"/>
+    <line x1="196" y1="96" x2="216" y2="136"/>
+    <line x1="316" y1="96" x2="296" y2="136"/>
+  </g>
+  <!-- Breadboard wire with three nodes -->
+  <line x1="88" y1="424" x2="424" y2="424" stroke="#bfeeda" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="144" cy="424" r="18" fill="#bfeeda"/>
+  <circle cx="256" cy="424" r="18" fill="#bfeeda"/>
+  <circle cx="368" cy="424" r="18" fill="#bfeeda"/>
+  <circle cx="144" cy="424" r="7" fill="#062e1d"/>
+  <circle cx="256" cy="424" r="7" fill="#062e1d"/>
+  <circle cx="368" cy="424" r="7" fill="#062e1d"/>
+</svg>

@@ -13,8 +13,36 @@
 // and still denies everything else.
 use tauri::{utils::config::WebviewUrl, webview::WebviewWindowBuilder};
 
+#[tauri::command]
+fn save_graph_dialog(_app: tauri::AppHandle, content: String) -> Result<Option<String>, String> {
+    // The native portal dialog freezes this app, so use zenity instead: it is
+    // a separate process, so the app stays responsive while the dialog is open,
+    // and it cannot modal-block the main window.
+    let output = std::process::Command::new("zenity")
+        .args([
+            "--file-selection",
+            "--save",
+            "--confirm-overwrite",
+            "--filename=red-queen-graph.json",
+            "--title=Save graph",
+        ])
+        .output()
+        .map_err(|e| format!("Could not open the save dialog: {e}"))?;
+    if !output.status.success() {
+        return Ok(None); // cancelled
+    }
+    let path = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    if path.is_empty() {
+        return Ok(None);
+    }
+    std::fs::write(&path, content).map_err(|e| e.to_string())?;
+    Ok(Some(path))
+}
+
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .invoke_handler(tauri::generate_handler![save_graph_dialog])
         .setup(|app| {
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
                 .title("Emerald Node")

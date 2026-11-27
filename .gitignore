@@ -6,3 +6,6 @@ src-tauri/gen/
 *.log
 # OS / editor
 .DS_Store
+
+# Local graph saves (Save-as files, not part of the app)
+red-queen-graph*.json

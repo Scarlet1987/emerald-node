@@ -231,6 +231,7 @@ body.ws-focus .toolbar{position:relative;z-index:95}
 .group-head .gcount{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:500;opacity:.85}
 .group-head .gstatus{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
 .group-frame .port{top:50%}
+.layout-frame .port{top:50%;pointer-events:auto}
 .group-resize{position:absolute;right:1px;bottom:1px;width:26px;height:26px;cursor:nwse-resize;z-index:4;display:grid;place-items:center;color:var(--mint);background:var(--accent-dark);border-radius:8px 0 14px 0;font-size:12px;line-height:1;opacity:.85;user-select:none;touch-action:none}
 .group-resize:hover{opacity:1;background:var(--accent)}
 .marquee{position:absolute;border:1.5px dashed var(--accent);background:rgba(0,145,79,.10);z-index:20;pointer-events:none;border-radius:6px}
@@ -563,7 +564,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
         <p><b>▶ Run graph</b> walks the wires in order and each node reports back underneath its name:</p>
         <ul>
           <li><b>The face preview opens.</b> Tapping Run also opens the <b>face preview</b> in its own pop-out window, like the breadboard: your graph laid out as the face — the <b>login screen</b> on top, <b>Group 1’s panels</b> in the middle, the <b>HUD face</b> at the bottom — <b>lighting up live as the graph runs</b>, same run, same real numbers (the engine panel shows the real health that came back). Amber is running, green is passed, red is the break. Close it from its own <b>Close preview</b> button, or with <b>Close face preview</b> in Run tools here. If your browser blocks the window, the run still happens here and the log says so.</li>
-          <li><b>Rust engine does real work.</b> When a Rust engine pocket runs, it asks the real Rust orchestrator on this machine — <b>GET http://127.0.0.1:7790/api/health</b> — for the engine’s real health. A real <b>ok</b> passes the pocket; <b>degraded</b> or <b>engine_failed</b> fails it, and the log shows the real pid, restarts, failures, queue depth and uptime that came back. If the orchestrator isn’t reachable, the log says so plainly and that pocket plays the demo instead, so the board still works with nothing running. The Orchestrator pocket does real work too — it asks the orchestrator for its own health and the engine it supervises, and only a real ok with a linked engine passes it. The other pockets still run as demo steps for now.</li>
+          <li><b>Rust engine does real work.</b> When a Rust engine pocket runs, it asks the real Rust orchestrator on this machine — <b>GET http://127.0.0.1:7790/api/health</b> — for the engine’s real health. A real <b>ok</b> passes the health check — then it asks the engine to really generate text (<b>POST http://127.0.0.1:7790/api/stream</b>), and only a real streamed reply passes the pocket; <b>degraded</b> or <b>engine_failed</b> fails it, and the log shows the real pid, restarts, failures, queue depth and uptime that came back. If the orchestrator isn’t reachable, the log says so plainly and that pocket plays the demo instead, so the board still works with nothing running. The Orchestrator pocket does real work too — it asks the orchestrator for its own health and the engine it supervises, and only a real ok with a linked engine passes it. The Login face pocket does real work too — it fetches the real face and checks for its lock screen (password field, PIN boxes, both for 2-factor); a face with no lock screen fails honestly. The other pockets still run as demo steps for now.</li>
           <li><b>IDLE</b> — not run yet. <b>RUNNING</b> — its turn. <b>DONE</b> — passed.</li>
           <li><b>FAIL</b> — that’s the break. A node whose input failed is skipped and marked, and the log under the board says where it stopped — the rest of the face stays up.</li>
           <li><b>Run by node</b> runs one node at a time — one step per tap, if you want to watch it slowly — and the button <b>names the next node before you tap it</b>, like “Run by node — 2 of 3: Group 1 — 4 pockets in sequence”. A group is one step: one tap runs all its pockets. The first tap resets the board to idle before step 1, and the log says so when it happens. <b>Reset status</b> (in Window tools) puts every node back to idle.</li>
@@ -707,11 +708,11 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
   function switchWiredCount(n){ return edges.filter(function(e){ return e.to===n.id; }).length; }
   function log(who,msg){ var d=document.createElement('div'); d.innerHTML='<b>'+escapeHtml(who)+'.</b> '+escapeHtml(msg); logEl.prepend(d); while(logEl.children.length>200) logEl.removeChild(logEl.lastChild); }
   function makeNode(kind,x,y,title,notes){ seq++; return {id:'n'+seq,kind:kind,x:x,y:y,title:title||KIND[kind].label,notes:notes||'',status:'idle'}; }
-  function loadExample(){ var narrow = canvas.clientWidth>0 && canvas.clientWidth<640; if(narrow){ nodes=[ makeNode('face',16,20,'Login face','The HTML login people tap. Pick user, enter PIN.'), makeNode('orch',170,120,'Orchestrator','Rust. Holds the shape, routes face ↔ engine, contains failures.'), makeNode('engine',16,230,'Rust engine','Does the work on local hardware. No internet.'), makeNode('data',170,320,'Session table','Lookup table: who is logged in, what survives a restart. Compute once, save the map.'), makeNode('check',16,380,'Benchmark','First-run check. If this fails, you see it here — not after install.'), makeNode('face',170,440,'HUD face','The panels the person lives in after login.'), makeNode('face',16,550,'Wallpaper','The background the HUD face sits on.'), makeNode('face',170,660,'Taskbar','The bar at the bottom of the HUD face. Holds the start button.'), makeNode('face',16,770,'Start Button','The button on the taskbar. Opens the start menu.') ]; } else { nodes=[ makeNode('face',24,40,'Login face','The HTML login people tap. Pick user, enter PIN.'), makeNode('orch',268,150,'Orchestrator','Rust. Holds the shape, routes face ↔ engine, contains failures.'), makeNode('engine',512,40,'Rust engine','Does the work on local hardware. No internet.'), makeNode('data',512,250,'Session table','Lookup table: who is logged in, what survives a restart. Compute once, save the map.'), makeNode('check',268,330,'Benchmark','First-run check. If this fails, you see it here — not after install.'), makeNode('face',740,150,'HUD face','The panels the person lives in after login.'), makeNode('face',512,370,'Wallpaper','The background the HUD face sits on.'), makeNode('face',512,490,'Taskbar','The bar at the bottom of the HUD face. Holds the start button.'), makeNode('face',512,610,'Start Button','The button on the taskbar. Opens the start menu.') ]; } edges=[{from:nodes[0].id,to:nodes[1].id},{from:nodes[1].id,to:nodes[2].id},{from:nodes[1].id,to:nodes[3].id},{from:nodes[4].id,to:nodes[1].id},{from:nodes[2].id,to:nodes[5].id},{from:nodes[3].id,to:nodes[5].id},{from:nodes[6].id,to:nodes[5].id},{from:nodes[7].id,to:nodes[5].id},{from:nodes[8].id,to:nodes[5].id}]; groups=[]; selectedGroupId=null; multiSel=[]; selectedId=null; armed=null; rebuildLayoutGroup(); render(); }
+  function loadExample(){ var narrow = canvas.clientWidth>0 && canvas.clientWidth<640; if(narrow){ nodes=[ makeNode('face',16,20,'Login face','The HTML login people tap. Pick user, enter PIN.'), makeNode('orch',170,120,'Orchestrator','Rust. Holds the shape, routes face ↔ engine, contains failures.'), makeNode('engine',16,230,'Rust engine','Does the work on local hardware. No internet.'), makeNode('data',170,320,'Session table','The Session table pocket does real work too: it reads the live state and tables from the orchestrator, and passes only when both answer with real data.'), makeNode('check',16,380,'Benchmark','The Benchmark pocket does real work too: it times a real generation from the engine and passes only when real text comes back.'), makeNode('face',170,440,'HUD face','The HUD face pocket does real work too: it checks the live face for the chat panel, log, and input.'), makeNode('face',16,550,'Wallpaper','The Wallpaper pocket does real work too: it checks the live face for the desktop the HUD sits on.'), makeNode('face',170,660,'Taskbar','The Taskbar pocket does real work too: it checks the live face for the bar and the clock.'), makeNode('face',16,770,'Start Button','The Start Button pocket does real work too: it checks the live face for the Start button.') ]; } else { nodes=[ makeNode('face',24,40,'Login face','The HTML login people tap. Pick user, enter PIN.'), makeNode('orch',268,150,'Orchestrator','Rust. Holds the shape, routes face ↔ engine, contains failures.'), makeNode('engine',512,40,'Rust engine','Does the work on local hardware. No internet.'), makeNode('data',512,250,'Session table','The Session table pocket does real work too: it reads the live state and tables from the orchestrator, and passes only when both answer with real data.'), makeNode('check',268,330,'Benchmark','The Benchmark pocket does real work too: it times a real generation from the engine and passes only when real text comes back.'), makeNode('face',740,150,'HUD face','The HUD face pocket does real work too: it checks the live face for the chat panel, log, and input.'), makeNode('face',512,370,'Wallpaper','The Wallpaper pocket does real work too: it checks the live face for the desktop the HUD sits on.'), makeNode('face',512,490,'Taskbar','The Taskbar pocket does real work too: it checks the live face for the bar and the clock.'), makeNode('face',512,610,'Start Button','The Start Button pocket does real work too: it checks the live face for the Start button.') ]; } edges=[{from:nodes[0].id,to:nodes[1].id},{from:nodes[1].id,to:nodes[2].id},{from:nodes[1].id,to:nodes[3].id},{from:nodes[4].id,to:nodes[1].id},{from:nodes[2].id,to:nodes[5].id},{from:nodes[3].id,to:nodes[5].id},{from:nodes[6].id,to:nodes[5].id},{from:nodes[7].id,to:nodes[5].id},{from:nodes[8].id,to:nodes[5].id}]; groups=[]; selectedGroupId=null; multiSel=[]; selectedId=null; armed=null; rebuildLayoutGroup(); render(); }
   function nodeById(id){ return nodes.find(function(n){return n.id===id}); }
   function groupById(id){ return groups.find(function(g){return g.id===id}); }
   function groupOfNode(id){ return groups.find(function(g){return g.memberIds.indexOf(id)!==-1})||null; }
-  function entityById(id){ return nodeById(id)||groupById(id); }
+  function entityById(id){ if(id==='layout') return layoutGroup; return nodeById(id)||groupById(id); }
   function entityTitle(id){ var e=entityById(id); return e?e.title:id; }
   function groupBox(g){ var ms=g.memberIds.map(nodeById).filter(Boolean); if(!ms.length) return null; var minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9; ms.forEach(function(n){ minX=Math.min(minX,n.x); minY=Math.min(minY,n.y); maxX=Math.max(maxX,n.x+nodeW(n)); maxY=Math.max(maxY,n.y+nodeH(n)); }); return {x:minX-16,y:minY-38,w:(maxX-minX)+32+(g.rw||0),h:(maxY-minY)+54+(g.rh||0)}; }
   // LAYOUT AND ELEMENTS GROUP — one all-encompassing container for the whole
@@ -725,7 +726,12 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
   // Clicking empty board, or Esc, closes it back to the whole group.
   function rebuildLayoutGroup(){
     var wasOpen = layoutGroup ? !!layoutGroup.open : false;
-    var ids=nodes.filter(function(n){ return !groupOfNode(n.id); }).map(function(n){return n.id});
+    var ids;
+    if(layoutGroup){
+      ids=layoutGroup.memberIds.filter(function(id){ var n=nodeById(id); return n && !groupOfNode(id); });
+    } else {
+      ids=nodes.filter(function(n){ return !groupOfNode(n.id); }).map(function(n){return n.id});
+    }
     if(!ids.length){ layoutGroup=null; layoutSelected=false; return; }
     layoutGroup={id:'layout', title:'Layout and Elements', memberIds:ids, open:wasOpen};
   }
@@ -744,10 +750,11 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
     el.className='layout-frame'+(layoutGroup.open?' open':'')+(layoutSelected?' selected':'');
     el.style.left=b.x+'px'; el.style.top=b.y+'px'; el.style.width=b.w+'px'; el.style.height=b.h+'px';
     el.dataset.gid='layout';
-    el.innerHTML='<div class="layout-head"><span class="ltitle">'+escapeHtml(layoutGroup.title)+'</span><span class="lcount">'+layoutGroup.memberIds.length+' elements · ungrouped layout</span><span class="lstate">'+(layoutGroup.open?'open — pick one element':'closed — moves as one')+'</span></div>';
+    el.innerHTML='<div class="layout-head"><span class="ltitle">'+escapeHtml(layoutGroup.title)+'</span><span class="lcount">'+layoutGroup.memberIds.length+' elements · ungrouped layout</span><span class="lstate">'+(layoutGroup.open?'open — pick one element':'closed — moves as one')+'</span></div><div class="port in" data-port="in" title="Layout input — wire into the layout"></div><div class="port out" data-port="out" title="Layout output — wire out of the layout"></div>';
     layoutGroup._el=el; layoutGroup._headEl=el.querySelector('.layout-head'); layoutGroup._stateEl=el.querySelector('.lstate'); layoutGroup._countEl=el.querySelector('.lcount');
     layoutGroup._headEl.addEventListener('pointerdown',function(ev){ selectLayoutGroup(); startLayoutDrag(ev); });
     layoutGroup._headEl.addEventListener('dblclick',function(ev){ ev.stopPropagation(); toggleLayoutGroup(); });
+    el.querySelectorAll('.port').forEach(function(p){ p.addEventListener('click',function(ev){ ev.stopPropagation(); handlePort('layout',p.dataset.port,p); }); });
     return el;
   }
   function updateLayoutFrame(){
@@ -790,7 +797,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
   }
   function addToLayout(id){
     if(groupOfNode(id)) return;
-    if(!layoutGroup){ rebuildLayoutGroup(); return; }
+    if(!layoutGroup){ layoutGroup={id:'layout', title:'Layout and Elements', memberIds:[id], open:false}; return; }
     if(layoutGroup.memberIds.indexOf(id)===-1) layoutGroup.memberIds.push(id);
   }
   function removeFromLayout(id){
@@ -809,7 +816,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
     function up(){ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); window.removeEventListener('blur',up); if(rafId){ cancelAnimationFrame(rafId); rafId=0; } if(pending) apply(); broadcastSoon(); }
     window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); window.addEventListener('blur',up);
   }
-  function portPos(id,isOut,portIdx){ var n=nodeById(id); if(n){ if(isOut) return {x:n.x+nodeW(n),y:isSwitch(n)?n.y+114:n.y+42}; if(isSwitch(n)) return {x:n.x,y:switchInY(n,portIdx||0)}; return {x:n.x,y:n.y+42}; } var g=groupById(id); if(g){ var b=groupBox(g); if(b) return isOut?{x:b.x+b.w,y:b.y+b.h/2}:{x:b.x,y:b.y+b.h/2}; } return null; }
+  function portPos(id,isOut,portIdx){ var n=nodeById(id); if(n){ if(isOut) return {x:n.x+nodeW(n),y:isSwitch(n)?n.y+114:n.y+42}; if(isSwitch(n)) return {x:n.x,y:switchInY(n,portIdx||0)}; return {x:n.x,y:n.y+42}; } var g=groupById(id); if(g){ var b=groupBox(g); if(b) return isOut?{x:b.x+b.w,y:b.y+b.h/2}:{x:b.x,y:b.y+b.h/2}; } if(id==='layout'&&layoutGroup){ var lb=layoutBox(); if(lb) return isOut?{x:lb.x+lb.w,y:lb.y+lb.h/2}:{x:lb.x,y:lb.y+lb.h/2}; } return null; }
   function detachFromGroups(id,keepLog){ groups.slice().forEach(function(g){ var i=g.memberIds.indexOf(id); if(i!==-1){ g.memberIds.splice(i,1); if(g.memberIds.length<2){ groups=groups.filter(function(x){return x.id!==g.id}); edges=edges.filter(function(e){return e.from!==g.id&&e.to!==g.id}); if(selectedGroupId===g.id) selectedGroupId=null; } } }); rebuildLayoutGroup(); }
   function switchSlotState(n,idx){
     var grp=groupOfNode(n.id);
@@ -1077,7 +1084,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
   document.getElementById('inspName').addEventListener('input',function(e){ if(layoutSelected && layoutGroup){ layoutGroup.title=e.target.value||'Layout and Elements'; updateLayoutFrame(); document.getElementById('inspTitle').textContent=layoutGroup.title; return; } var g=selectedGroupId?groupById(selectedGroupId):null; if(g){ g.title=e.target.value||'Group'; updateGroupFrame(g); document.getElementById('inspTitle').textContent=g.title; broadcastSoon(); return; } var n=nodeById(selectedId); if(n){ n.title=e.target.value||KIND[n.kind].label; if(n._titleEl) n._titleEl.textContent=n.title; document.getElementById('inspTitle').textContent=n.title; var ng2=groupOfNode(n.id); if(ng2) updateGroupFrame(ng2); broadcastSoon(); } });
   document.getElementById('inspNotes').addEventListener('input',function(e){ if(layoutSelected && layoutGroup){ return; } var g=selectedGroupId?groupById(selectedGroupId):null; if(g){ g.notes=e.target.value; return; } var n=nodeById(selectedId); if(n) n.notes=e.target.value; });
   document.getElementById('inspKind').addEventListener('change',function(e){ if(selectedGroupId) return; var n=nodeById(selectedId); if(n){ n.kind=e.target.value; updateNode(n); } });
-  document.querySelectorAll('[data-add]').forEach(function(b){ b.addEventListener('click',function(){ var n=makeNode(b.dataset.add, 30+Math.random()*260, 30+Math.random()*260); nodes.push(n); addToLayout(n.id); selectedId=n.id; selectedGroupId=null; multiSel=[n.id]; render(); refreshCounts(); log('Add','Added “'+n.title+'”. Drag it into place, then wire it in.'); }); });
+  document.querySelectorAll('[data-add]').forEach(function(b){ b.addEventListener('click',function(){ var n=makeNode(b.dataset.add, 30+Math.random()*260, 30+Math.random()*260); nodes.push(n); selectedId=n.id; selectedGroupId=null; multiSel=[n.id]; render(); refreshCounts(); log('Add','Added “'+n.title+'” on empty canvas, outside the groups. Drag it into place, then wire it in.'); }); });
   ['groupBtn','inspGroupBtn','boardGroupBtn'].forEach(function(id){ var gb=document.getElementById(id); if(gb) gb.addEventListener('click',function(){ groupSelected(); }); });
   ['addToGroupBtn','inspAddToGroupBtn','boardAddToGroupBtn'].forEach(function(id){ var ab=document.getElementById(id); if(ab) ab.addEventListener('click',function(){ addToGroup(); }); });
   ['enterSpaceBtn','inspEnterSpaceBtn','boardEnterSpaceBtn'].forEach(function(id){ var eb=document.getElementById(id); if(eb) eb.addEventListener('click',function(){ enterGroupSpace(); }); });
@@ -1088,8 +1095,8 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
   function addCustom(title,kind,notes){
     var t=(title||'').trim()||KIND[kind].label;
     var n=makeNode(kind, 40+Math.random()*220, 40+Math.random()*220, t, (notes||'').trim());
-    nodes.push(n); addToLayout(n.id); selectedId=n.id; selectedGroupId=null; multiSel=[n.id]; render(); refreshCounts();
-    log('Creator','Created “'+t+'” ('+KIND[kind].label+') and dropped it on the canvas. Drag it into place, wire out → in, then Run.');
+    nodes.push(n); selectedId=n.id; selectedGroupId=null; multiSel=[n.id]; render(); refreshCounts();
+    log('Creator','Created “'+t+'” ('+KIND[kind].label+') and dropped it on empty canvas, outside the groups. Drag it into place, wire out → in, then Run.');
     var c=document.getElementById('canvas'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'});
   }
   var createBtn=document.getElementById('createCustomBtn');
@@ -1152,7 +1159,8 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
       nodes: nodes.map(function(n){ return { id:n.id, kind:n.kind, x:n.x, y:n.y, title:n.title, notes:n.notes, status:n.status, detail:n.detail||'', storedSeq:n.storedSeq?n.storedSeq.slice():null }; }),
       edges: edges.map(function(e){ return { from:e.from, to:e.to, toPort:e.toPort||0 }; }),
       groups: groups.map(function(g){ return { id:g.id, title:g.title, memberIds:g.memberIds.slice(), status:g.status||'idle', notes:g.notes||'', learnedOrder:g.learnedOrder?g.learnedOrder.slice():null, sequenceStored:!!g.sequenceStored, rw:g.rw||0, rh:g.rh||0 }; }),
-      seq: seq, groupSeq: groupSeq
+      seq: seq, groupSeq: groupSeq,
+      layoutMembers: layoutGroup ? layoutGroup.memberIds.slice() : []
     };
   }
   function sendState(){
@@ -1188,6 +1196,11 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
     nodes.forEach(function(n){ var m = /^n(\d+)$/.exec(n.id); if (m) seq = Math.max(seq, parseInt(m[1], 10)); });
     groups.forEach(function(g){ var m2 = /^g(\d+)$/.exec(g.id); if (m2) groupSeq = Math.max(groupSeq, parseInt(m2[1], 10)); });
     rebuildLayoutGroup();
+    if(Array.isArray(s.layoutMembers)){
+      var lm2=s.layoutMembers.filter(function(id){ return nodeById(id) && !groupOfNode(id); });
+      if(lm2.length){ if(!layoutGroup) layoutGroup={id:'layout', title:'Layout and Elements', memberIds:lm2, open:false}; else layoutGroup.memberIds=lm2; }
+      else { layoutGroup=null; layoutSelected=false; }
+    }
     if (selectedId && !nodeById(selectedId)) selectedId = null;
     if (selectedGroupId && !groupById(selectedGroupId)) selectedGroupId = null;
     multiSel = multiSel.filter(function(id){ return nodeById(id); });
@@ -1484,7 +1497,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
   });
   document.getElementById('metalRunBtn').addEventListener('click',function(){ document.getElementById('workspace').scrollIntoView({behavior:'smooth'}); document.getElementById('runBtn').click(); });
   document.getElementById('delBtn').addEventListener('click',function(){ if(selectedGroupId && groupById(selectedGroupId)){ ungroupSelected(); return; } if(!selectedId) return; var delId2=selectedId; detachFromGroups(delId2); removeFromLayout(delId2); edges=edges.filter(function(e){return e.from!==delId2&&e.to!==delId2}); nodes=nodes.filter(function(n){return n.id!==delId2}); multiSel=multiSel.filter(function(x){return x!==delId2}); selectedId=null; armed=null; render(); log('Delete','Node removed, and its wires went with it.'); });
-  document.getElementById('dupBtn').addEventListener('click',function(){ var n=nodeById(selectedId); if(!n) return; var c=makeNode(n.kind, Math.min(n.x+28,WORLD_W-180), Math.min(n.y+28,WORLD_H-100), n.title+' copy', n.notes); nodes.push(c); var og=groupOfNode(n.id); if(og){ og.memberIds.push(c.id); rebuildLayoutGroup(); } else { addToLayout(c.id); } selectedId=c.id; selectedGroupId=null; multiSel=[c.id]; render(); });
+  document.getElementById('dupBtn').addEventListener('click',function(){ var n=nodeById(selectedId); if(!n) return; var c=makeNode(n.kind, Math.min(n.x+28,WORLD_W-180), Math.min(n.y+28,WORLD_H-100), n.title+' copy', n.notes); nodes.push(c); var og=groupOfNode(n.id); if(og){ og.memberIds.push(c.id); rebuildLayoutGroup(); } else if(layoutGroup && layoutGroup.memberIds.indexOf(n.id)!==-1){ addToLayout(c.id); } selectedId=c.id; selectedGroupId=null; multiSel=[c.id]; render(); });
   document.addEventListener('keydown',function(e){ if((e.key==='Delete'||e.key==='Backspace') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ if(selectedEdge!==null){ edges.splice(selectedEdge,1); selectedEdge=null; updateSelection(); log('Wire','Wire deleted.'); } else if(selectedGroupId && groupById(selectedGroupId)){ ungroupSelected(); } else if(selectedId){ var delId=selectedId; detachFromGroups(delId); removeFromLayout(delId); edges=edges.filter(function(x){return x.from!==delId&&x.to!==delId}); nodes=nodes.filter(function(n){return n.id!==delId}); multiSel=multiSel.filter(function(x){return x!==delId}); selectedId=null; if(armed&&armed.from===delId) armed=null; render(); log('Delete','Node removed, and its wires went with it.'); } } });
   document.getElementById('clearBtn').addEventListener('click',function(){ edges=[]; selectedEdge=null; updateSelection(); log('Clear','All wires removed. Nodes and groups stayed — rewire and run again.'); });
   document.getElementById('resetBtn').addEventListener('click',function(){ nodes.forEach(function(n){n.status='idle'; updateNode(n);}); groups.forEach(function(g){g.status='idle'; updateGroupFrame(g);}); stepQueue=[]; stepActive=false; stepTotal=0; stepDone=0; refreshStepBtn(); broadcastSoon(); log('Reset','Every node and group back to idle.'); });
@@ -1637,7 +1650,45 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
         if(queue!==null) bits.push('queue depth '+queue);
         if(uptimeTxt!==null) bits.push('uptime '+uptimeTxt);
         var detail=bits.length?(' — '+bits.join(' · ')):''; n.detail=bits.join(' · ');
-        if(status==='ok'){ n.status='done'; log(n.title,'Done ✓ — real pass from the orchestrator. Engine health: ok'+detail+'.'); }
+        if(status==='ok'){
+          log(n.title,'Health ok'+detail+' — now asking the engine to really generate text (POST http://127.0.0.1:7790/api/stream, prompt “Say the word green.”)…');
+          var sCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
+          var sTimer=sCtrl?setTimeout(function(){ try{ sCtrl.abort(); }catch(e){} },45000):null;
+          var sOpts={ method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'text/plain' }, body:JSON.stringify({prompt:'Say the word green.'}) };
+          if(sCtrl) sOpts.signal=sCtrl.signal;
+          fetch('http://127.0.0.1:7790/api/stream', sOpts).then(function(sresp){
+            if(!sresp.ok){ var serr=new Error('HTTP '+sresp.status); serr._httpStatus=sresp.status; throw serr; }
+            if(!sresp.body || typeof sresp.body.getReader!=='function'){ return sresp.text(); }
+            var reader=sresp.body.getReader();
+            var dec=(typeof TextDecoder!=='undefined')?new TextDecoder():null;
+            var buf='';
+            function pump(){ return reader.read().then(function(r){
+              if(r.done) return buf;
+              buf+=dec?dec.decode(r.value,{stream:true}):String(r.value);
+              return pump();
+            }); }
+            return pump().then(function(){ if(dec){ try{ buf+=dec.decode(); }catch(e){} } return buf; });
+          }).then(function(text){
+            if(sTimer) clearTimeout(sTimer);
+            var raw=String(text||'');
+            var specAt=raw.indexOf('SPEC:');
+            var reply=(specAt>=0 ? raw.slice(0,specAt) : raw).trim();
+            if(reply && reply.indexOf('tok0')===-1){
+              n.status='done'; n.detail='engine ok · real reply: “'+reply.slice(0,60)+(reply.length>60?'…':'')+'”';
+              log(n.title,'Done ✓ — real pass from the orchestrator, and the engine really generated text: “'+reply+'” (health ok'+detail+').');
+            } else if(reply){
+              n.status='fail'; log(n.title,'Failed — the engine answered, but the reply looked like demo tokens, not real model text. This is the break — the switch will find this pocket.');
+            } else {
+              n.status='fail'; log(n.title,'Failed — the engine answered, but the streamed reply came back empty. Only a real streamed reply passes this pocket.');
+            }
+            updateNode(n); done&&done();
+          }).catch(function(serr){
+            if(sTimer) clearTimeout(sTimer);
+            if(serr && serr._httpStatus){ n.status='fail'; n.detail='Stream answered HTTP '+serr._httpStatus; log(n.title,'Failed — the orchestrator answered HTTP '+serr._httpStatus+' for POST /api/stream, so no real text came back.'); updateNode(n); done&&done(); return; }
+            if(serr && serr.name==='AbortError'){ n.status='fail'; n.detail='Stream check timed out (45s)'; log(n.title,'Failed — the engine took too long to generate text (45s), so the stream check timed out. The model may still be loading; run again.'); updateNode(n); done&&done(); return; }
+            n.status='fail'; n.detail='Stream check failed'; log(n.title,'Failed — the stream check broke: '+(serr&&serr.message?serr.message:String(serr))+'. Only a real streamed reply passes this pocket.'); updateNode(n); done&&done();
+          });
+        }
         else if(status==='degraded'||status==='engine_failed'||status==='failed'||status==='fail'||status==='error'){ n.status='fail'; log(n.title,'Failed — real result from the orchestrator. Engine health: '+(status||'unknown')+detail+'. This is the break — the switch will find this pocket.'); }
         else if(status){ n.status='fail'; log(n.title,'Failed — the orchestrator answered, but the engine health status was “'+status+'”, not ok'+detail+'. Only a real ok passes this pocket.'); }
         else { n.status='fail'; log(n.title,'Failed — the orchestrator answered, but its health reply carried no status to read'+detail+'. Only a real ok passes this pocket.'); }
@@ -1645,6 +1696,255 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
       }).catch(function(err){
         if(orchTimer) clearTimeout(orchTimer);
         if(err && err._httpStatus){ n.status='fail'; n.detail='Orchestrator answered HTTP '+err._httpStatus+' — no ok to pass this pocket'; log(n.title,'Failed — the orchestrator at http://127.0.0.1:7790 answered HTTP '+err._httpStatus+' for GET /api/health, so there is no ok to pass this pocket.'); updateNode(n); done&&done(); return; }
+        n.detail='Demo step — orchestrator not reachable at 127.0.0.1:7790';
+        log(n.title,'Orchestrator not reachable at http://127.0.0.1:7790 — playing the demo for this pocket, so the page still works with nothing running.');
+        setTimeout(demoFinish,90);
+      });
+      return;
+    }
+    // REAL WORK — the Login face pocket checks the real Red Queen face for
+    // its lock screen. It fetches the face from the orchestrator and looks
+    // for the lock screen (password field + PIN boxes). All three markers
+    // present is a real pass; a face with no lock screen still opens straight
+    // to the desktop, and that fails honestly. If the orchestrator is not
+    // reachable, say so plainly in the log and play the demo for this pocket,
+    // so the page still works with nothing running.
+    if(n.kind==='face' && /login/i.test(n.title||'') && !upstreamBad){
+      n.status='running'; updateNode(n);
+      log(n.title,'Running — asking the orchestrator for the real face (GET http://127.0.0.1:7790/) and looking for its lock screen…');
+      var fCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var fTimer=fCtrl?setTimeout(function(){ try{ fCtrl.abort(); }catch(e){} },5000):null;
+      var fOpts={ method:'GET', headers:{ 'Accept':'text/html' } };
+      if(fCtrl) fOpts.signal=fCtrl.signal;
+      fetch('http://127.0.0.1:7790/', fOpts).then(function(resp){
+        if(fTimer) clearTimeout(fTimer);
+        if(!resp.ok){ var ferr=new Error('HTTP '+resp.status); ferr._httpStatus=resp.status; throw ferr; }
+        return resp.text();
+      }).then(function(html){
+        var hasLock=(html.indexOf('id="lockscreen"')!==-1);
+        var hasPw=(html.indexOf('id="lock-password"')!==-1);
+        var hasPin=(html.indexOf('id="lock-pin"')!==-1);
+        if(hasLock && hasPw && hasPin){
+          n.status='done'; n.detail='lock screen live: password + PIN + 2-factor';
+          log(n.title,'Done ✓ — real pass. The face opens to a lock screen first: password field, PIN boxes, and both together for 2-factor. The desktop waits behind it.');
+        } else {
+          var missing=[];
+          if(!hasLock) missing.push('lock screen');
+          if(!hasPw) missing.push('password field');
+          if(!hasPin) missing.push('PIN boxes');
+          n.status='fail'; n.detail='Face has no lock screen ('+missing.join(', ')+' missing)';
+          log(n.title,'Failed — the face came back, but it has no lock screen ('+missing.join(', ')+' missing). It still opens straight to the desktop. This is the break — the switch will find this pocket.');
+        }
+        updateNode(n); done&&done();
+      }).catch(function(err){
+        if(fTimer) clearTimeout(fTimer);
+        if(err && err._httpStatus){ n.status='fail'; n.detail='Face answered HTTP '+err._httpStatus; log(n.title,'Failed — the orchestrator answered HTTP '+err._httpStatus+' for the face, so there is no lock screen to check.'); updateNode(n); done&&done(); return; }
+        n.detail='Demo step — orchestrator not reachable at 127.0.0.1:7790';
+        log(n.title,'Orchestrator not reachable at http://127.0.0.1:7790 — playing the demo for this pocket, so the page still works with nothing running.');
+        setTimeout(demoFinish,90);
+      });
+      return;
+    }
+    if(n.kind==='data' && /session/i.test(n.title||'') && !upstreamBad){
+      n.status='running'; updateNode(n);
+      log(n.title,'Running — asking the orchestrator for the real session state and tables (GET http://127.0.0.1:7790/api/state + /api/tables)…');
+      var sCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var sTimer=sCtrl?setTimeout(function(){ try{ sCtrl.abort(); }catch(e){} },5000):null;
+      var sOpts={ method:'GET', headers:{ 'Accept':'application/json' } };
+      if(sCtrl) sOpts.signal=sCtrl.signal;
+      Promise.all([
+        fetch('http://127.0.0.1:7790/api/state', sOpts).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status+' on /api/state'); return r.json(); }),
+        fetch('http://127.0.0.1:7790/api/tables', sOpts).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status+' on /api/tables'); return r.json(); })
+      ]).then(function(res){
+        if(sTimer) clearTimeout(sTimer);
+        var state=res[0], tables=res[1];
+        var names=(tables && Array.isArray(tables.tables))?tables.tables:[];
+        var ver=(state && typeof state.version!=='undefined')?state.version:null;
+        if(ver!==null && names.length){
+          n.status='done'; n.detail='state v'+ver+' · tables: '+names.join(', ');
+          log(n.title,'Done ✓ — real pass. The session table is live: state version '+ver+' and '+names.length+' tables ('+names.join(', ')+').');
+        } else {
+          var missing=[];
+          if(ver===null) missing.push('state version');
+          if(!names.length) missing.push('tables list');
+          n.status='fail'; n.detail='Session table answered but is empty ('+missing.join(', ')+' missing)';
+          log(n.title,'Failed — the orchestrator answered, but the session table came back empty ('+missing.join(', ')+' missing). That is the break.');
+        }
+        updateNode(n); done&&done();
+      }).catch(function(err){
+        if(sTimer) clearTimeout(sTimer);
+        if(err && err.message && err.message.indexOf('HTTP ')===0){ n.status='fail'; n.detail='Session table answered '+err.message; log(n.title,'Failed — the orchestrator answered '+err.message+' for the session table, so there is no real state to read.'); updateNode(n); done&&done(); return; }
+        n.detail='Demo step — orchestrator not reachable at 127.0.0.1:7790';
+        log(n.title,'Orchestrator not reachable at http://127.0.0.1:7790 — playing the demo for this pocket, so the page still works with nothing running.');
+        setTimeout(demoFinish,90);
+      });
+      return;
+    }
+    if(n.kind==='check' && !upstreamBad){
+      n.status='running'; updateNode(n);
+      log(n.title,'Running — benchmarking the real machine: timing a real generation from the engine (POST http://127.0.0.1:7790/api/stream)…');
+      var bStart=Date.now();
+      var bCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var bTimer=bCtrl?setTimeout(function(){ try{ bCtrl.abort(); }catch(e){} },45000):null;
+      var bOpts={ method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({prompt:'Say the word green.'}) };
+      if(bCtrl) bOpts.signal=bCtrl.signal;
+      fetch('http://127.0.0.1:7790/api/stream', bOpts).then(function(resp){
+        if(!resp.ok){ var berr=new Error('HTTP '+resp.status); berr._httpStatus=resp.status; throw berr; }
+        var reader=resp.body?resp.body.getReader():null;
+        if(!reader) throw new Error('No stream');
+        var dec=(typeof TextDecoder!=='undefined')?new TextDecoder():null;
+        var buf='';
+        function pump(){ return reader.read().then(function(r){
+          if(r.done) return buf;
+          buf+=dec?dec.decode(r.value,{stream:true}):String(r.value);
+          return pump();
+        }); }
+        return pump().then(function(){ if(dec){ try{ buf+=dec.decode(); }catch(e){} } return buf; });
+      }).then(function(text){
+        if(bTimer) clearTimeout(bTimer);
+        var secs=((Date.now()-bStart)/1000);
+        var raw=String(text||'');
+        var specAt=raw.indexOf('SPEC:');
+        var reply=(specAt>=0 ? raw.slice(0,specAt) : raw).trim();
+        if(reply && reply.indexOf('tok0')===-1){
+          n.status='done'; n.detail='generation in '+secs.toFixed(1)+'s';
+          log(n.title,'Done ✓ — real pass. First-run benchmark: the engine generated real text in '+secs.toFixed(1)+'s. The machine can run Red Queen.');
+        } else {
+          n.status='fail'; n.detail='Benchmark got no real text';
+          log(n.title,'Failed — the engine answered, but the benchmark got no real text back. That is the break.');
+        }
+        updateNode(n); done&&done();
+      }).catch(function(err){
+        if(bTimer) clearTimeout(bTimer);
+        if(err && err._httpStatus){ n.status='fail'; n.detail='Benchmark answered HTTP '+err._httpStatus; log(n.title,'Failed — the orchestrator answered HTTP '+err._httpStatus+' for the benchmark, so there is no generation to time.'); updateNode(n); done&&done(); return; }
+        n.detail='Demo step — orchestrator not reachable at 127.0.0.1:7790';
+        log(n.title,'Orchestrator not reachable at http://127.0.0.1:7790 — playing the demo for this pocket, so the page still works with nothing running.');
+        setTimeout(demoFinish,90);
+      });
+      return;
+    }
+    if(n.kind==='face' && /hud/i.test(n.title||'') && !upstreamBad){
+      n.status='running'; updateNode(n);
+      log(n.title,'Running — asking the orchestrator for the real face (GET http://127.0.0.1:7790/) and looking for the HUD chat panel…');
+      var hCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var hTimer=hCtrl?setTimeout(function(){ try{ hCtrl.abort(); }catch(e){} },5000):null;
+      var hOpts={ method:'GET', headers:{ 'Accept':'text/html' } };
+      if(hCtrl) hOpts.signal=hCtrl.signal;
+      fetch('http://127.0.0.1:7790/', hOpts).then(function(resp){
+        if(hTimer) clearTimeout(hTimer);
+        if(!resp.ok){ var herr=new Error('HTTP '+resp.status); herr._httpStatus=resp.status; throw herr; }
+        return resp.text();
+      }).then(function(html){
+        var hasFace=(html.indexOf('class="face"')!==-1);
+        var hasLog=(html.indexOf('id="log"')!==-1);
+        var hasChat=(html.indexOf('id="chat"')!==-1);
+        if(hasFace && hasLog && hasChat){
+          n.status='done'; n.detail='HUD chat panel live: face + log + chat input';
+          log(n.title,'Done ✓ — real pass. The HUD face is live in the real face: chat panel, log, and input all present.');
+        } else {
+          var missing=[];
+          if(!hasFace) missing.push('face panel');
+          if(!hasLog) missing.push('chat log');
+          if(!hasChat) missing.push('chat input');
+          n.status='fail'; n.detail='HUD face is missing ('+missing.join(', ')+')';
+          log(n.title,'Failed — the face came back, but the HUD is missing ('+missing.join(', ')+'). That is the break.');
+        }
+        updateNode(n); done&&done();
+      }).catch(function(err){
+        if(hTimer) clearTimeout(hTimer);
+        if(err && err._httpStatus){ n.status='fail'; n.detail='Face answered HTTP '+err._httpStatus; log(n.title,'Failed — the orchestrator answered HTTP '+err._httpStatus+' for the face, so there is no HUD to check.'); updateNode(n); done&&done(); return; }
+        n.detail='Demo step — orchestrator not reachable at 127.0.0.1:7790';
+        log(n.title,'Orchestrator not reachable at http://127.0.0.1:7790 — playing the demo for this pocket, so the page still works with nothing running.');
+        setTimeout(demoFinish,90);
+      });
+      return;
+    }
+    if(n.kind==='face' && /wallpaper/i.test(n.title||'') && !upstreamBad){
+      n.status='running'; updateNode(n);
+      log(n.title,'Running — asking the orchestrator for the real face (GET http://127.0.0.1:7790/) and looking for the desktop it sits on…');
+      var wCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var wTimer=wCtrl?setTimeout(function(){ try{ wCtrl.abort(); }catch(e){} },5000):null;
+      var wOpts={ method:'GET', headers:{ 'Accept':'text/html' } };
+      if(wCtrl) wOpts.signal=wCtrl.signal;
+      fetch('http://127.0.0.1:7790/', wOpts).then(function(resp){
+        if(wTimer) clearTimeout(wTimer);
+        if(!resp.ok){ var werr=new Error('HTTP '+resp.status); werr._httpStatus=resp.status; throw werr; }
+        return resp.text();
+      }).then(function(html){
+        if(html.indexOf('class="desktop"')!==-1){
+          n.status='done'; n.detail='desktop live in the real face';
+          log(n.title,'Done ✓ — real pass. The desktop the HUD sits on is live in the real face. (The wallpaper image itself still waits on the real image model.)');
+        } else {
+          n.status='fail'; n.detail='Face has no desktop element';
+          log(n.title,'Failed — the face came back, but it has no desktop element for the wallpaper to sit on. That is the break.');
+        }
+        updateNode(n); done&&done();
+      }).catch(function(err){
+        if(wTimer) clearTimeout(wTimer);
+        if(err && err._httpStatus){ n.status='fail'; n.detail='Face answered HTTP '+err._httpStatus; log(n.title,'Failed — the orchestrator answered HTTP '+err._httpStatus+' for the face, so there is no desktop to check.'); updateNode(n); done&&done(); return; }
+        n.detail='Demo step — orchestrator not reachable at 127.0.0.1:7790';
+        log(n.title,'Orchestrator not reachable at http://127.0.0.1:7790 — playing the demo for this pocket, so the page still works with nothing running.');
+        setTimeout(demoFinish,90);
+      });
+      return;
+    }
+    if(n.kind==='face' && /taskbar/i.test(n.title||'') && !upstreamBad){
+      n.status='running'; updateNode(n);
+      log(n.title,'Running — asking the orchestrator for the real face (GET http://127.0.0.1:7790/) and looking for the taskbar…');
+      var tCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var tTimer=tCtrl?setTimeout(function(){ try{ tCtrl.abort(); }catch(e){} },5000):null;
+      var tOpts={ method:'GET', headers:{ 'Accept':'text/html' } };
+      if(tCtrl) tOpts.signal=tCtrl.signal;
+      fetch('http://127.0.0.1:7790/', tOpts).then(function(resp){
+        if(tTimer) clearTimeout(tTimer);
+        if(!resp.ok){ var terr=new Error('HTTP '+resp.status); terr._httpStatus=resp.status; throw terr; }
+        return resp.text();
+      }).then(function(html){
+        var hasBar=(html.indexOf('class="taskbar"')!==-1);
+        var hasClock=(html.indexOf('id="clock"')!==-1);
+        if(hasBar && hasClock){
+          n.status='done'; n.detail='taskbar live: bar + clock';
+          log(n.title,'Done ✓ — real pass. The taskbar is live in the real face: bar and clock both present.');
+        } else {
+          var missing=[];
+          if(!hasBar) missing.push('taskbar');
+          if(!hasClock) missing.push('clock');
+          n.status='fail'; n.detail='Taskbar is missing ('+missing.join(', ')+')';
+          log(n.title,'Failed — the face came back, but the taskbar is missing ('+missing.join(', ')+'). That is the break.');
+        }
+        updateNode(n); done&&done();
+      }).catch(function(err){
+        if(tTimer) clearTimeout(tTimer);
+        if(err && err._httpStatus){ n.status='fail'; n.detail='Face answered HTTP '+err._httpStatus; log(n.title,'Failed — the orchestrator answered HTTP '+err._httpStatus+' for the face, so there is no taskbar to check.'); updateNode(n); done&&done(); return; }
+        n.detail='Demo step — orchestrator not reachable at 127.0.0.1:7790';
+        log(n.title,'Orchestrator not reachable at http://127.0.0.1:7790 — playing the demo for this pocket, so the page still works with nothing running.');
+        setTimeout(demoFinish,90);
+      });
+      return;
+    }
+    if(n.kind==='face' && /start button/i.test(n.title||'') && !upstreamBad){
+      n.status='running'; updateNode(n);
+      log(n.title,'Running — asking the orchestrator for the real face (GET http://127.0.0.1:7790/) and looking for the Start button…');
+      var sbCtrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var sbTimer=sbCtrl?setTimeout(function(){ try{ sbCtrl.abort(); }catch(e){} },5000):null;
+      var sbOpts={ method:'GET', headers:{ 'Accept':'text/html' } };
+      if(sbCtrl) sbOpts.signal=sbCtrl.signal;
+      fetch('http://127.0.0.1:7790/', sbOpts).then(function(resp){
+        if(sbTimer) clearTimeout(sbTimer);
+        if(!resp.ok){ var sberr=new Error('HTTP '+resp.status); sberr._httpStatus=resp.status; throw sberr; }
+        return resp.text();
+      }).then(function(html){
+        if(html.indexOf('>Start</button>')!==-1){
+          n.status='done'; n.detail='Start button live in the real face';
+          log(n.title,'Done ✓ — real pass. The Start button is live in the real face. (The menu it opens is still the spoken list — the working menu is the next piece.)');
+        } else {
+          n.status='fail'; n.detail='Face has no Start button';
+          log(n.title,'Failed — the face came back, but it has no Start button. That is the break.');
+        }
+        updateNode(n); done&&done();
+      }).catch(function(err){
+        if(sbTimer) clearTimeout(sbTimer);
+        if(err && err._httpStatus){ n.status='fail'; n.detail='Face answered HTTP '+err._httpStatus; log(n.title,'Failed — the orchestrator answered HTTP '+err._httpStatus+' for the face, so there is no Start button to check.'); updateNode(n); done&&done(); return; }
         n.detail='Demo step — orchestrator not reachable at 127.0.0.1:7790';
         log(n.title,'Orchestrator not reachable at http://127.0.0.1:7790 — playing the demo for this pocket, so the page still works with nothing running.');
         setTimeout(demoFinish,90);
@@ -1702,6 +2002,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
       edges: edges.map(function(e){ return {from:e.from,to:e.to}; }),
       groups: groups.map(function(g){ return {id:g.id,title:g.title,memberIds:g.memberIds.slice(),open:!!g.open,notes:g.notes||'',rw:g.rw||0,rh:g.rh||0,learnedOrder:g.learnedOrder||null,sequenceStored:!!g.sequenceStored}; }),
       layoutOpen: !!(layoutGroup && layoutGroup.open),
+      layoutMembers: layoutGroup ? layoutGroup.memberIds.slice() : [],
       currentSpace: currentSpace
     };
   }
@@ -1720,7 +2021,10 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
       newNodes.push({id:n.id,kind:n.kind,x:(+n.x||0),y:(+n.y||0),title:String(n.title||KIND[n.kind].label),notes:String(n.notes||''),status:'idle',storedSeq:n.storedSeq||null});
     });
     if(!newNodes.length) return false;
-    var newEdges=data.edges.filter(function(e){ return e && ids[e.from] && ids[e.to]; }).map(function(e){ return {from:e.from,to:e.to}; });
+    var edgeIds={}; Object.keys(ids).forEach(function(k){ edgeIds[k]=true; });
+    (data.groups||[]).forEach(function(g){ if(g && g.id) edgeIds[g.id]=true; });
+    edgeIds['layout']=true;
+    var newEdges=data.edges.filter(function(e){ return e && edgeIds[e.from] && edgeIds[e.to]; }).map(function(e){ return {from:e.from,to:e.to}; });
     var newGroups=(data.groups||[]).filter(function(g){
       return g && g.id && Array.isArray(g.memberIds) && g.memberIds.length>=2 && g.memberIds.every(function(id){ return !!ids[id]; });
     }).map(function(g){
@@ -1732,6 +2036,11 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
     currentSpace=(data.currentSpace && newGroups.some(function(g){ return g.id===data.currentSpace; })) ? data.currentSpace : null;
     selectedGroupId=null; multiSel=[]; selectedId=null; selectedEdge=null; armed=null; stepQueue=[];
     rebuildLayoutGroup();
+    if(Array.isArray(data.layoutMembers)){
+      var lm=data.layoutMembers.filter(function(id){ return nodeById(id) && !groupOfNode(id); });
+      if(lm.length){ if(!layoutGroup) layoutGroup={id:'layout', title:'Layout and Elements', memberIds:lm, open:false}; else layoutGroup.memberIds=lm; }
+      else { layoutGroup=null; layoutSelected=false; }
+    }
     if(layoutGroup && data.layoutOpen) layoutGroup.open=true;
     render();
     return true;
@@ -1743,9 +2052,24 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
   }
   function downloadGraph(){
     var data=serializeGraph();
-    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var json=JSON.stringify(data,null,2);
+    var invoke=(window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke)?window.__TAURI__.core.invoke:null;
+    if(invoke){
+      invoke('save_graph_dialog',{content:json}).then(function(path){
+        if(path){ log('File','Graph saved to '+path+' \u2014 '+nodes.length+' nodes, '+edges.length+' wires'+(groups.length?', '+groups.length+' group(s)':'')+'. Open file loads it back; the graph also autosaves here, so a reload brings it back.'); }
+        else { log('File','Save cancelled \u2014 nothing was written. Your graph is still here, and the autosave keeps it for a reload.'); }
+      }).catch(function(err){
+        log('File','The save-as dialog failed ('+err+') \u2014 saving as a download instead.');
+        downloadFallback(json);
+      });
+      return;
+    }
+    downloadFallback(json);
+  }
+  function downloadFallback(json){
+    var blob=new Blob([json],{type:'application/json'});
     var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='red-queen-graph.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
-    log('File','Graph saved to red-queen-graph.json \u2014 '+nodes.length+' nodes, '+edges.length+' wires'+(groups.length?', '+groups.length+' group(s)':'')+'. Open file loads it back; the graph also autosaves here, so a reload brings it back.');
+    log('File','Graph downloaded as red-queen-graph.json \u2014 '+nodes.length+' nodes, '+edges.length+' wires'+(groups.length?', '+groups.length+' group(s)':'')+'. It lands in the default download folder. Open file loads it back; the graph also autosaves here, so a reload brings it back.');
   }
   // RESIZE — the canvas follows the main window. It was a fixed 760px,
   // so resizing the window did nothing to the workspace. Now the canvas

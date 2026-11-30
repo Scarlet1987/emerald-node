@@ -266,6 +266,7 @@ body.face-dragging{user-select:none}
 .pal-item b{font-size:13px}
 .test16{display:flex;gap:5px;align-items:center;margin-top:12px;padding:10px;background:var(--panel2);border-radius:10px}
 .test16 span{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800}
+.test16 .c-layout{background-color:#047857}.test16 .c-model{background-color:#C9A24D;color:#2A1F05}.test16 .c-stage{background-color:#BE185D}.test16 .c-party{background-color:#C2410C}.test16 .c-face{background-color:#155E75}
 
 /* CANVAS */
 .canvas-wrap{background-color:var(--canvas);background-image:radial-gradient(var(--grid) 1px,transparent 1.2px);background-size:13px 13px;position:relative;overflow:hidden;min-height:560px}
@@ -274,18 +275,19 @@ body.face-dragging{user-select:none}
 .canvas{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;touch-action:none;cursor:grab}
 .canvas-wrap.panning .canvas{cursor:grabbing}
 svg.wires{position:absolute;left:0;top:0;width:16px;height:16px;overflow:visible}
-.node{position:absolute;width:176px;background:#F8FAF8;color:#111;border-radius:16px;overflow:visible;box-shadow:0 10px 24px rgba(0,0,0,.35);border:2px solid transparent;user-select:none;touch-action:none;cursor:move}
-.node.big{width:204px}
+.node{position:absolute;width:200px;background:#F8FAF8;color:#111;border-radius:16px;overflow:visible;box-shadow:0 10px 24px rgba(0,0,0,.35);border:2px solid transparent;user-select:none;touch-action:none;cursor:move}
+.node.big{width:228px}
 .node.selected{border-color:white;outline:2px solid var(--emerald)}
 .node.dim{opacity:.28;filter:saturate(.4)}
 .node.running{outline:3px solid #FDE68A;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.node-head{min-height:36px;display:flex;align-items:center;gap:4px 8px;padding:5px 10px;flex-wrap:wrap;color:white;font-weight:800;font-size:12px;border-radius:14px 14px 0 0}
-.node-head .glyph{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:13px}
-.node-head .kind{margin-left:auto;font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.node-head{min-height:52px;display:flex;align-items:center;gap:2px 8px;padding:6px 12px;flex-wrap:wrap;color:#FFFFFF;font-weight:800;font-size:15px;line-height:1.25;border-radius:14px 14px 0 0}
+.node-head .glyph{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.node-head .kind{order:3;margin-left:32px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;line-height:1.35;background:rgba(0,0,0,.22);padding:1px 7px;border-radius:999px}
 .node-body{padding:10px 12px 12px}
 .node-body p{margin:0;font-size:12px;line-height:1.45;color:#475569}
 .node-foot{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-top:1px dashed #CBD5E1;font-size:11px;font-weight:700}
+.node-id{font-size:10px;color:#94A3B8}
 .port{position:absolute;top:37px;width:30px;height:30px;border-radius:50%;border:2px solid #111;z-index:3;cursor:crosshair;touch-action:none}
 .port::before{content:"";position:absolute;inset:var(--phit,-8px);border-radius:50%}
 .port.in{left:-16px;background:var(--canvas);border-color:#E5E7EB}
@@ -307,7 +309,10 @@ svg.wires path.vis{pointer-events:none}
 #wireBar button{min-height:26px;border-radius:999px;border:1px solid #FDE68A;background:transparent;color:#FDE68A;font-weight:800;padding:0 10px;font-size:11px;margin-left:6px}
 #cursorTip{position:fixed;z-index:200;pointer-events:none;background:#111510;color:#FDE68A;border:1px solid #F59E0B;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.45);max-width:250px}
 .tier-low .node-body,.tier-low .node-foot{display:none}
-.tier-low .node{width:92px;min-height:0}.tier-low .node.big{width:110px}
+.tier-low .node{width:128px;min-height:0}.tier-low .node.big{width:148px}
+.tier-low .node-head{font-size:13px;min-height:40px;padding:5px 9px}
+.tier-low .node-head .glyph{width:20px;height:20px;font-size:12px}
+.tier-low .node-head .kind{display:none}
 .silhouette .node{background:#000!important}.silhouette .node-head{background:#000!important;color:#fff}.silhouette .node-body,.silhouette .node-foot{visibility:hidden}
 .minimap{position:absolute;right:12px;bottom:12px;width:132px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px;color:#A7F3D0;font-size:10px;z-index:5}
 .minimap b{display:block;margin-bottom:6px}
@@ -499,7 +504,7 @@ footer{padding:14px;font-size:12px;color:var(--muted);display:flex;justify-conte
     <aside class="palette">
       <p class="label">Add node — pick by silhouette</p>
       <div id="palette"></div>
-      <div class="test16"><span style="background:#00914F">◆</span><span style="background:#C9A24D;color:#2A1F05">⬢</span><span style="background:#DB2777">▭</span><span style="background:#D95204">♟</span><span style="background:#0E7490">◐</span><small style="margin-left:4px;line-height:1.3">16px test:<br>still readable?</small></div>
+      <div class="test16"><span class="c-layout">◆</span><span class="c-model">⬢</span><span class="c-stage">▭</span><span class="c-party">♟</span><span class="c-face">◐</span><small style="margin-left:4px;line-height:1.3">16px test:<br>still readable?</small></div>
       <p style="font-size:12px;line-height:1.5;color:var(--muted)">Rule 3 in the palette itself: every kind is shown at creation size first. If it doesn’t read at 16px, it doesn’t ship.</p>
       <p class="label" style="margin-top:16px">Frozen ports</p>
       <p style="font-size:12px;line-height:1.6;color:var(--muted)"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid currentColor;vertical-align:-1px"></span> In — hollow, left, always 52px<br><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;vertical-align:-1px"></span> Out — filled, right, always 52px<br>Same height on every node. Wiring becomes muscle memory.<br><b style="color:var(--ink)">To connect:</b> drag from a filled Out port toward another node — or drag from a hollow In port back toward the node that should feed it. You don’t need to hit the dot exactly: drop anywhere on the target node (or near its port) and the wire snaps on; the target lights up amber while you aim. The dots are big, and their invisible grab ring stays the same size on screen at any zoom, so a near miss still grabs the port, not the node. Or tap a port, then tap the other node. A drop that misses, or a connect that’s blocked, says why right at your cursor. Tap a wire to select it, then delete it from the bar above the canvas.</p>
@@ -800,22 +805,34 @@ waiting for Run…</div>
 
 <script>
 /* NODE BAR COLOURS — one colour per kind, from the project palette
-   first (forest #062e1d, alice green #00914f, sage #dce8dc, gold
-   #c9a24d, gold-bright #e8c97a), a distinct hue beyond it only where
-   kinds would otherwise collide. The watchdog keeps its red — it is
-   the gate. Light bars (gold, gold-bright, sage) carry a dark fg so
-   the header text stays readable on every colour. */
+   first (forest #062e1d, emerald #047857, gold #c9a24d, gold-bright
+   #e8c97a), a distinct hue beyond it only where kinds would otherwise
+   collide. The watchdog keeps its red — it is the gate. White-text
+   bars are dark enough for the 15px bold title to read at a glance;
+   the two light bars (gold, gold-bright) carry a dark fg instead.
+   Session wears a mid sage green, not the old near-white — a bar you
+   cannot see is a bar you cannot read.
+   HOW THE COLOUR IS APPLIED MATTERS (metal, 2026-11-29 16:20): in
+   the Tauri shell's WebKitGTK, a colour carried in a style ATTRIBUTE
+   inside an innerHTML string never reaches the screen — every node
+   bar rendered white with white text, while the Inspector head,
+   painted the same colours through el.style, rendered fine in the
+   very same window. So bar colours are ALWAYS assigned through the
+   CSSOM (el.style.backgroundColor / el.style.color) — the plainest
+   path, the one proven on metal — never through a style attribute
+   in a markup string. Same rule for the palette chips, the minimap
+   dots and the render window's top bars. */
 var KINDS={
- layout:{glyph:"◆",color:"#00914F",label:"Layout"},
+ layout:{glyph:"◆",color:"#047857",label:"Layout"},
  data:{glyph:"▦",color:"#E8C97A",fg:"#2A1F05",label:"Data"},
  model:{glyph:"⬢",color:"#C9A24D",fg:"#2A1F05",label:"Model"},
- engine:{glyph:"⬣",color:"#475569",label:"Engine"},
- stage:{glyph:"▭",color:"#DB2777",label:"Stage"},
- party:{glyph:"♟",color:"#D95204",label:"Party"},
- face:{glyph:"◐",color:"#0E7490",label:"Face"},
- tool:{glyph:"✦",color:"#78716C",label:"Toolbox"},
- session:{glyph:"≡",color:"#DCE8DC",fg:"#22301F",label:"Session"},
- watch:{glyph:"⬟",color:"#DC2626",label:"Watchdog"},
+ engine:{glyph:"⬣",color:"#334155",label:"Engine"},
+ stage:{glyph:"▭",color:"#BE185D",label:"Stage"},
+ party:{glyph:"♟",color:"#C2410C",label:"Party"},
+ face:{glyph:"◐",color:"#155E75",label:"Face"},
+ tool:{glyph:"✦",color:"#57534E",label:"Toolbox"},
+ session:{glyph:"≡",color:"#3E5F4A",label:"Session"},
+ watch:{glyph:"⬟",color:"#B91C1C",label:"Watchdog"},
  output:{glyph:"▶",color:"#062E1D",label:"Output"}
 };
 var NODES=[
@@ -1199,7 +1216,7 @@ var panX=0, panY=0, justPanned=0;
 var selectedWire=null, wireDrag=null, armedFrom=null, armedEl=null, armedTo=null, armedToEl=null, armTime=0, lastConnectAt=0, zoomScale=0.82;
 
 function byId(id){return NODES.filter(function(n){return n.id===id})[0]}
-function nodeW(n){ return n.w || (n.big?204:176); }
+function nodeW(n){ return n.w || (n.big?228:200); }
 function nodeH(n){ var el=document.getElementById("node-"+n.id); return el?el.offsetHeight:(n.h||150); }
 function applyView(){
   var c=document.getElementById("canvas");
@@ -1222,10 +1239,19 @@ function applyView(){
 function renderPalette(){
   var order=["layout","model","stage","party","face","data","engine","tool","session","watch","output"];
   document.getElementById("palette").innerHTML=order.map(function(k){
-    var d=KINDS[k]; return '<button class="pal-item" data-kind="'+k+'"><span class="pal-glyph" style="background:'+d.color+(d.fg?';color:'+d.fg:'')+'">'+d.glyph+'</span><span><b>'+d.label+'</b><small>Tap to add to canvas</small></span></button>';
+    var d=KINDS[k]; return '<button class="pal-item" data-kind="'+k+'"><span class="pal-glyph">'+d.glyph+'</span><span><b>'+d.label+'</b><small>Tap to add to canvas</small></span></button>';
   }).join("");
-  document.querySelectorAll("#palette .pal-item").forEach(function(b){ b.addEventListener("click",function(){ addNode(b.dataset.kind); }); });
-  document.getElementById("miniDots").innerHTML=NODES.map(function(n){return '<i style="background:'+KINDS[n.kind].color+'"></i>'}).join("");
+  // Chip colours go on through the CSSOM, never a style attribute in
+  // the markup string — WebKitGTK in the Tauri shell drops those (see
+  // the note above KINDS). Same for the minimap dots below.
+  document.querySelectorAll("#palette .pal-item").forEach(function(b){
+    var d=KINDS[b.dataset.kind];
+    var chip=b.querySelector(".pal-glyph");
+    if(chip&&d){ chip.style.backgroundColor=d.color; if(d.fg) chip.style.color=d.fg; }
+    b.addEventListener("click",function(){ addNode(b.dataset.kind); });
+  });
+  var mini=document.getElementById("miniDots"); mini.innerHTML="";
+  NODES.forEach(function(n){ var dot=document.createElement("i"); dot.style.backgroundColor=KINDS[n.kind].color; mini.appendChild(dot); });
 }
 function renderNodes(){
   var wrap=document.getElementById("nodes"); wrap.innerHTML="";
@@ -1237,7 +1263,29 @@ function renderNodes(){
     if(n.w) el.style.width=n.w+"px"; if(n.h) el.style.minHeight=n.h+"px";
     var ports = (n.id==="layout") ? '<span class="port out" title="Out — drag toward another node; drop anywhere on it and the wire snaps to its In port"></span>' : '<span class="port in" title="In — drag from here back toward the node that should feed this one; or a wire dropped anywhere on this node snaps to this port"></span>'+(n.id==="output" ? '' : '<span class="port out" title="Out — drag toward another node; drop anywhere on it and the wire snaps to its In port"></span>');
     var isWatch=(n.id==="watchdog");
-    el.innerHTML=ports+'<div class="node-head" style="background:'+k.color+';color:'+(k.fg||'#FFFFFF')+'"><span class="glyph"'+(k.fg?' style="background:rgba(0,0,0,.13)"':'')+'>'+k.glyph+'</span>'+escHtml(n.title)+'<span class="kind">'+k.label+'</span></div><div class="node-body">'+(isWatch?watchdogBodyHtml(n):'<p>'+escHtml(n.desc)+'</p>')+'</div><div class="node-foot"><span>'+(isWatch?("▲ "+failCounts().open+" OPEN · "+failCounts().fixed+" FIXED"):"● Idle")+'</span><span class="mono" style="font-size:10px;color:#94A3B8">'+escHtml(n.id)+'</span></div><span class="node-resize" title="Drag to resize — exact size shown live; with Snap on its edges line up with the other nodes, off it is free"></span><span class="size-tag" hidden></span>';
+    el.innerHTML=ports;
+    // THE BAR — built as a real element and painted through the CSSOM
+    // (backgroundColor + color, the plain longhand properties). A
+    // style attribute in an innerHTML string renders in Chromium but
+    // NOT in the Tauri shell's WebKitGTK — on metal every bar came
+    // out white with white text (screenshots 2026-11-29 16:20), while
+    // the Inspector head, painted this same CSSOM way, showed its
+    // colour in the same window. Never put the bar colour back into
+    // a markup string.
+    var head=document.createElement("div");
+    head.className="node-head";
+    head.style.backgroundColor=k.color;
+    head.style.color=k.fg||"#FFFFFF";
+    var glyphEl=document.createElement("span");
+    glyphEl.className="glyph"; glyphEl.textContent=k.glyph;
+    glyphEl.style.backgroundColor=k.fg?"rgba(0,0,0,.16)":"rgba(255,255,255,.25)";
+    head.appendChild(glyphEl);
+    head.appendChild(document.createTextNode(n.title));
+    var kindEl=document.createElement("span");
+    kindEl.className="kind"; kindEl.textContent=k.label;
+    head.appendChild(kindEl);
+    el.appendChild(head);
+    el.insertAdjacentHTML("beforeend",'<div class="node-body">'+(isWatch?watchdogBodyHtml(n):'<p>'+escHtml(n.desc)+'</p>')+'</div><div class="node-foot"><span>'+(isWatch?("▲ "+failCounts().open+" OPEN · "+failCounts().fixed+" FIXED"):"● Idle")+'</span><span class="mono node-id">'+escHtml(n.id)+'</span></div><span class="node-resize" title="Drag to resize — exact size shown live; with Snap on its edges line up with the other nodes, off it is free"></span><span class="size-tag" hidden></span>');
     if(isWatch){ var ll=el.querySelector(".node-loglist"); if(ll) ll.addEventListener("pointerdown",function(e){ e.stopPropagation(); }); }
     el.addEventListener("click",function(e){
       if(armedFrom && armedFrom!==n.id){ var a=armedFrom; disarmPort(); tryConnect(a,n.id,e.clientX,e.clientY); }
@@ -1466,7 +1514,7 @@ function selectNode(id){
   var n=byId(id); if(!n) return;
   selected=id; var k=KINDS[n.kind]||KINDS.data;
   document.querySelectorAll(".node").forEach(function(e){e.classList.toggle("selected",e.id==="node-"+id)});
-  document.getElementById("inspHead").style.background=k.color;
+  document.getElementById("inspHead").style.backgroundColor=k.color;
   document.getElementById("inspHead").style.color=k.fg||"#FFFFFF";
   document.getElementById("inspTitle").textContent=n.title;
   document.getElementById("inspSub").textContent=k.label+" node · "+(n.big?"Major mass — start / end":"Standard mass · 176px · 8px unit");
@@ -1479,7 +1527,7 @@ function addNode(kind){
   var id=kind+"-"+Math.floor(Math.random()*900+100);
   var base=id, n=2; while(byId(id)){ id=base+"-"+n; n++; }
   var wrap=document.getElementById("canvasWrap");
-  var cx=(wrap.clientWidth/2-panX)/zoomScale-88+(Math.random()*60-30), cy=(wrap.clientHeight/2-panY)/zoomScale-70+(Math.random()*60-30);
+  var cx=(wrap.clientWidth/2-panX)/zoomScale-100+(Math.random()*60-30), cy=(wrap.clientHeight/2-panY)/zoomScale-70+(Math.random()*60-30);
   NODES.push({id:id,kind:kind,title:KINDS[kind].label+" (new)",x:cx,y:cy,desc:"Born mass-first: kind, glyph and colour first — title second. Picked from the palette at 16px readability.",ref:kind+"-reference"});
   WIRES.push([id,"output"]); renderNodes(); renderPalette(); selectNode(id); log("added "+KINDS[kind].label+" node — glyph "+KINDS[kind].glyph);
   if(typeof markDirty==="function") markDirty();
@@ -2495,7 +2543,7 @@ function renderHTML(){
       }
       return '<div class="rbox'+(RENDER_TAP===b.id?' tapped':'')+'" data-card="'+escHtml(b.id)+'" style="flex-basis:calc('+b.pct+'% - 6px);min-height:'+(54+b.h*30)+'px">'
         +'<span class="q80" title="Rendered at 80% quality — detailed, not final">80%</span>'
-        +'<div class="rtop" style="background:'+escHtml(b.color)+'"></div>'
+        +'<div class="rtop" data-topcolor="'+escHtml(b.color)+'"></div>'
         +'<span class="rkind">'+escHtml(b.kind)+'</span><h4>'+escHtml(b.label)+'</h4>'+body
         +'<div class="chips"><span class="chip">'+(FREE_BOXES.indexOf(b)>-1? (b.pct+'% wide · free at left '+b.fx+'%') : (b.pct+'% of its row'))+'</span><span class="chip">'+b.h+' tall</span>'+(b.pinned?'<span class="chip">pinned — locked in place</span>':'')+'<span class="chip">tap me</span></div>'
         +'<div class="finbar" title="Finish: 80% — the last 20% is final production polish"><i style="width:80%"></i></div>'
@@ -2559,15 +2607,24 @@ function wireRenderWin(w){
     if(card) tapCard(card.getAttribute("data-card"));
   });
 }
+/* The render cards' top bars carry their colour in a data attribute,
+   not a style attribute, and are painted here through the CSSOM —
+   the same WebKitGTK rule as the node bars (see the note above
+   KINDS): a style attribute in an innerHTML string does not reach
+   the screen in the Tauri shell. */
+function paintRtops(root){
+  if(!root||!root.querySelectorAll) return;
+  root.querySelectorAll(".rtop").forEach(function(t){ var c=t.getAttribute("data-topcolor"); if(c) t.style.backgroundColor=c; });
+}
 function syncRender(){
   var html=renderHTML();
   // Final render preview inside the Face tab — always kept live, whether
   // or not the separate Master Output window is open.
   var fr=document.getElementById("faceRenderRoot");
-  if(fr) fr.innerHTML=html;
+  if(fr){ fr.innerHTML=html; paintRtops(fr); }
   if(!renderWin||renderWin.closed) return;
   var root=renderWin.document.getElementById("renderroot"); if(!root) return;
-  root.innerHTML=html;
+  root.innerHTML=html; paintRtops(root);
 }
 /* ===== POP-OUT — MOVE THE LIVE PANEL (Elaina's pick, 2026-11-29) =====
    Mechanics and Face pop out from here when you want them on another

@@ -880,7 +880,8 @@ var FAILURES=[
  {n:38, t:"Three wordings for one Master Output job", s:"FIXED", who:"The Master Output buttons.", what:"One button action (openRender) with three labels: \"\u25b6 Master Output\", \"\u25b6 Master Output \u2014 open the render window\", \"\u25b6 Open as Master Output window\".", when:"Found in the pass-2 re-audit 2026-11-29 ~14:45; fixed in the pass-2 repair round the same day.", where:"Preview, tab bar + Face tab.", why:"Three labels were written for one job.", how:"FIXED \u2014 all three buttons carry the one label \"\u25b6 Master Output\"."},
  {n:39, t:"Starter data still wrong in source", s:"FIXED", who:"FACE_ROWS.", what:"The shipped starter data still totalled 92/117/100/67 in source; only runtime settling corrected it, so any future load path skipping settleAllRows() would bring the 117% row back.", when:"Found in the pass-2 re-audit 2026-11-29 ~14:45; fixed in the pass-2 repair round the same day.", where:"Preview, FACE_ROWS.", why:"The repair pass fixed the totals at runtime but never corrected the shipped numbers.", how:"FIXED \u2014 the shipped numbers are now the settled values (54/46, 36/36/28, 100, 100), cross-checked against settleRow's proportional rescale math."},
  {n:40, t:"selectNode() unguarded", s:"FIXED", who:"selectNode().", what:"KINDS[n.kind] throws if byId(id) is undefined \u2014 latent, because all current call sites guard, but the function itself had no guard.", when:"Found in the pass-2 re-audit 2026-11-29 ~14:45; fixed in the pass-2 repair round the same day.", where:"Preview, selectNode.", why:"The guard lived at the call sites, not in the function.", how:"FIXED \u2014 the function guards itself now."},
- {n:41, t:"Wire-drop fallback uses the wrong window when popped out", s:"FIXED", who:"startWireDrag up().", what:"The fallback ran document.elementFromPoint against the main document with pop-out viewport coordinates, so it could never hit a popped-out node.", when:"Found in the pass-2 re-audit 2026-11-29 ~14:45; fixed in the pass-2 repair round the same day.", where:"Preview, startWireDrag.", why:"The primary path was pop-out-aware but the fallback was not.", how:"FIXED \u2014 the fallback now hit-tests in the pop-out's own document via ownerDocument."}
+ {n:41, t:"Wire-drop fallback uses the wrong window when popped out", s:"FIXED", who:"startWireDrag up().", what:"The fallback ran document.elementFromPoint against the main document with pop-out viewport coordinates, so it could never hit a popped-out node.", when:"Found in the pass-2 re-audit 2026-11-29 ~14:45; fixed in the pass-2 repair round the same day.", where:"Preview, startWireDrag.", why:"The primary path was pop-out-aware but the fallback was not.", how:"FIXED \u2014 the fallback now hit-tests in the pop-out's own document via ownerDocument."},
+ {n:42, t:"Troubleshoot description still reads \"28 failures\" after the dynamic-count fix", s:"FIXED", who:"The Troubleshoot node's description.", what:"The N21 fix made the description count dynamic in the face source, but the saved graph on metal carries its own description text (\"28 failures\") and that copy wins at render time, so the Inspector and the node body still showed 28 while the log read 41 FIXED / 0 OPEN.", when:"Seen in Elaina's screenshots 2026-11-29 ~16:11; fixed the same day.", where:"Emerald Node Editor v2 on metal, Troubleshoot node description (Inspector + node body).", why:"The render filled the count only in the face's own description; a description loaded from a saved graph bypasses it.", how:"FIXED \u2014 at both render sites, any stale \"N failures\" in the displayed Troubleshoot description is rewritten to the live total from failCounts().total, so the displayed count always matches the merged log data no matter where the description came from."}
 ];
 function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 /* The log display reads FAILURES (the synced log, never edited here)
@@ -891,13 +892,17 @@ function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
 function allFailures(){ return FAILURES.concat(RUN_LOG); }
 function failuresOrdered(){ var a=allFailures(), o=a.filter(function(f){return f.s==="OPEN"}), x=a.filter(function(f){return f.s==="FIXED"}); return o.concat(x); }
 function failCounts(){ var a=allFailures(), o=a.filter(function(f){return f.s==="OPEN"}).length; return {open:o,fixed:a.length-o,total:a.length}; }
+function troubleshootDesc(desc){
+  var total=failCounts().total;
+  return String(desc||"").split("{total}").join(total).replace(/\d+\s+failures\b/gi, total+" failures");
+}
 function watchdogBodyHtml(n){
   // GATE ROLE ONLY (Elaina, 2026-11-29): the node carries its
   // description, its counts and its pass / fail status — the entry
   // list and the full breakdown live in the Log tab, and the
   // Inspector stays the detail view on the same data.
   var c=failCounts();
-  return '<p>'+escHtml(n.desc).split("{total}").join(c.total)+'</p><div class="watch-counts"><span class="c-open">'+c.open+' OPEN</span><span class="c-fixed">'+c.fixed+' FIXED</span><span class="c-src">full log in the Log tab →</span></div>';
+  return '<p>'+escHtml(troubleshootDesc(n.desc))+'</p><div class="watch-counts"><span class="c-open">'+c.open+' OPEN</span><span class="c-fixed">'+c.fixed+' FIXED</span><span class="c-src">full log in the Log tab →</span></div>';
 }
 var failFilter="ALL";
 /* COPY — plain text for another AI. One entry, or the whole visible
@@ -1465,7 +1470,7 @@ function selectNode(id){
   document.getElementById("inspHead").style.color=k.fg||"#FFFFFF";
   document.getElementById("inspTitle").textContent=n.title;
   document.getElementById("inspSub").textContent=k.label+" node · "+(n.big?"Major mass — start / end":"Standard mass · 176px · 8px unit");
-  document.getElementById("inspDesc").textContent= id==="watchdog" ? n.desc.split("{total}").join(failCounts().total) : n.desc;
+  document.getElementById("inspDesc").textContent= id==="watchdog" ? troubleshootDesc(n.desc) : n.desc;
   document.getElementById("inspRef").innerHTML="⬢ <b>"+escHtml(n.ref)+"</b><br>Picked from the reference library by short name";
   var wl=document.getElementById("watchLogPanel"); if(wl){ wl.hidden=(id!=="watchdog"); if(id==="watchdog") renderFailLog(); }
   if(id==="layout"){ document.getElementById("readoutBox").style.outline="2px solid var(--emerald)"; } else { document.getElementById("readoutBox").style.outline="none"; }

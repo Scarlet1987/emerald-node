@@ -348,6 +348,59 @@ svg.wires path.vis{pointer-events:none}
 .fentry dd{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink);overflow-wrap:break-word}
 .fentry dd.how{font-weight:600}
 
+/* LOG TAB — HOME FOR EVERY LOG ITEM: failure entries, run findings,
+   watchdog check outcomes, save / autosave notices and the activity
+   log, all rendered from the same sources as everywhere else. Dark
+   green with gold accents, like the Face tab. */
+.logwrap{background:#0B2018;color:#E7F2EA;padding:18px 14px 24px}
+.log-inner{max-width:1020px;margin:0 auto}
+.log-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.log-head h2{margin:0;font-size:20px;color:#fff}
+.log-head p{margin:4px 0 0;font-size:13px;color:#A9C4B2;line-height:1.5;max-width:640px}
+.log-counts{display:flex;gap:6px;flex-wrap:wrap}
+.log-count-pill{font-size:11px;font-weight:800;letter-spacing:.04em;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.log-count-pill.open{background:#3A1518;color:#FCA5A5;border:1px solid #7F1D1D}
+.log-count-pill.fixed{background:#123324;color:#A7F3D0;border:1px solid #2A4A3A}
+.log-count-pill.total{background:#3A2A12;color:#FDE68A;border:1px solid #8A6D1F}
+.log-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:800px){.log-cards{grid-template-columns:1fr}}
+.log-card{background:#122B20;border:1px solid #2A4A3A;border-radius:12px;padding:14px}
+.log-card h3{margin:0 0 8px;font-size:14px;color:#fff}
+.log-card h3 span{font-weight:400;color:#8FB09C;font-size:12px}
+.log-gate{font-size:13px;font-weight:700;color:#E7F2EA;margin:0 0 4px}
+.log-runstate{font-size:12.5px;color:#A9C4B2;margin:0 0 10px}
+.log-runstate b{color:#E7F2EA}
+.log-check{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #2A4A3A;font-size:13px}
+.log-check:last-child{border-bottom:none}
+.log-check i{width:20px;height:20px;border-radius:50%;background:#123324;color:#A7F3D0;display:grid;place-items:center;font-style:normal;font-size:12px;flex-shrink:0;border:1px solid #2A4A3A}
+.log-check.fail i{background:#3A1518;color:#FCA5A5;border-color:#7F1D1D}
+.log-check .lc-label{flex:1;color:#D8EDE0}
+.log-note{font-size:12.5px;color:#A9C4B2;line-height:1.55;margin:0}
+.log-card .save-status{display:inline-block}
+.log-subhead{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:#E8C87A;margin:14px 0 6px}
+.logwrap .nl-row{color:#CDE8D6}
+.log-flog-head .label{color:#E8C87A;margin:0}
+.log-filters button{background:#122B20;color:#A9C4B2;border-color:#35594A}
+.log-filters button.on.f-all{background:#E8C87A;border-color:#C9A44C;color:#231A05}
+.log-intro{font-size:12.5px;line-height:1.6;color:#A9C4B2;margin:0 0 12px}
+.log-intro b{color:#E7F2EA}
+#logFailLog{display:flex;flex-direction:column;gap:10px}
+.logwrap .fentry{background:#122B20;border-color:#2A4A3A;color:#E7F2EA}
+.logwrap .fentry.open{border-color:#7F1D1D}
+.logwrap .fentry-head h4{color:#fff}
+.logwrap .fentry-head .fnum{color:#8FB09C}
+.logwrap .fentry dt{color:#8FB09C}
+.logwrap .fentry dd{color:#D8EDE0}
+#logActivity{max-height:300px;overflow:auto;margin-top:4px}
+/* COPY — the Log tab's reason to exist: take a failure to any AI.
+   Per-entry Copy buttons and the Copy-all button put clean plain
+   text (status + who / what / when / where / why / how) on the
+   clipboard, ready to paste straight into another AI. */
+.copy-btn{border:1px solid #C9A44C;background:#1C3A2C;color:#E8C87A;border-radius:999px;padding:0 11px;min-height:26px;font-size:11px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.copy-btn:hover{background:#3A2A12}
+.copy-btn:focus-visible{outline:3px solid #E8C87A;outline-offset:2px}
+.copy-btn.copy-all{min-height:30px;padding:0 14px;font-size:12px}
+
 /* INSPECTOR */
 .insp-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
 .insp-head{padding:12px;color:white}
@@ -417,10 +470,11 @@ footer{padding:14px;font-size:12px;color:var(--muted);display:flex;justify-conte
     <div><span>Model</span><strong>Ollama / Qwen2.5-7B</strong> · the thinker</div>
   </div>
 
-  <!-- TABS: MECHANICS = ALL THE NODES · FACE = ORGANIZATION · MASTER OUTPUT IS NOT A TAB — IT IS A BUTTON THAT OPENS THE RENDER WINDOW -->
+  <!-- TABS: MECHANICS = ALL THE NODES · FACE = ORGANIZATION · LOG = EVERY LOG ITEM · MASTER OUTPUT IS NOT A TAB — IT IS A BUTTON THAT OPENS THE RENDER WINDOW -->
   <div class="tabbar" role="tablist" aria-label="Editor tabs">
     <button class="tab active" id="tabBtnMechanics" role="tab" aria-selected="true" aria-controls="tab-mechanics">⚙ Mechanics<small>All of the nodes</small></button>
     <button class="tab" id="tabBtnFace" role="tab" aria-selected="false" aria-controls="tab-face">▦ Face<small>Organization for the pretty face</small></button>
+    <button class="tab" id="tabBtnLog" role="tab" aria-selected="false" aria-controls="tab-log">⬟ Log<small>Every log item, in one place</small></button>
     <div class="render-ctl">
       <button class="btn primary" id="masterOutBtn">▶ Master Output</button>
       <span class="hint">Opens the render window — the final face at 80% quality, live. Put it on your second monitor.</span>
@@ -445,7 +499,7 @@ footer{padding:14px;font-size:12px;color:var(--muted);display:flex;justify-conte
     <aside class="palette">
       <p class="label">Add node — pick by silhouette</p>
       <div id="palette"></div>
-      <div class="test16"><span style="background:#059669">◆</span><span style="background:#2563EB">⬢</span><span style="background:#DB2777">▭</span><span style="background:#EA580C">♟</span><span style="background:#0891B2">◐</span><small style="margin-left:4px;line-height:1.3">16px test:<br>still readable?</small></div>
+      <div class="test16"><span style="background:#00914F">◆</span><span style="background:#C9A24D;color:#2A1F05">⬢</span><span style="background:#DB2777">▭</span><span style="background:#D95204">♟</span><span style="background:#0E7490">◐</span><small style="margin-left:4px;line-height:1.3">16px test:<br>still readable?</small></div>
       <p style="font-size:12px;line-height:1.5;color:var(--muted)">Rule 3 in the palette itself: every kind is shown at creation size first. If it doesn’t read at 16px, it doesn’t ship.</p>
       <p class="label" style="margin-top:16px">Frozen ports</p>
       <p style="font-size:12px;line-height:1.6;color:var(--muted)"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid currentColor;vertical-align:-1px"></span> In — hollow, left, always 52px<br><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;vertical-align:-1px"></span> Out — filled, right, always 52px<br>Same height on every node. Wiring becomes muscle memory.<br><b style="color:var(--ink)">To connect:</b> drag from a filled Out port toward another node — or drag from a hollow In port back toward the node that should feed it. You don’t need to hit the dot exactly: drop anywhere on the target node (or near its port) and the wire snaps on; the target lights up amber while you aim. The dots are big, and their invisible grab ring stays the same size on screen at any zoom, so a near miss still grabs the port, not the node. Or tap a port, then tap the other node. A drop that misses, or a connect that’s blocked, says why right at your cursor. Tap a wire to select it, then delete it from the bar above the canvas.</p>
@@ -665,6 +719,64 @@ waiting for Run…</div>
     </div>
   </div><!-- /tab-face -->
 
+  <!-- LOG TAB — THE HOME FOR EVERY LOG ITEM. Failure entries, run
+       findings, watchdog check outcomes, save / autosave notices and
+       the activity log all live here, each rendered from the same
+       single source it reads everywhere else (FAILURES + RUN_LOG,
+       the watchdog's live checks, the save status, the activity
+       log) — this tab holds no second copy of any of it. The
+       Troubleshoot node keeps its gate role only; the Inspector
+       stays the detail view on the same data. -->
+  <div class="tabpanel" id="tab-log" role="tabpanel" aria-labelledby="tabBtnLog" hidden>
+    <div class="logwrap">
+      <div class="log-inner">
+        <div class="log-head">
+          <div>
+            <h2>Log — every log item, in one place</h2>
+            <p>The failure log on its own, with the rest of the editor’s log items gathered around it: what the watchdog last found, what the last Run turned up, whether the save landed, and the running activity log. Everything here refreshes with Run, the same way the Troubleshoot node does.</p>
+          </div>
+          <div class="log-counts" id="logCounts" aria-label="Failure log counts"></div>
+        </div>
+        <div class="log-cards">
+          <div class="log-card">
+            <h3>🛡 Watchdog — gate &amp; checks <span>— the same live checks as the Mechanics panel</span></h3>
+            <p class="log-gate" id="logGateStatus">Watchdog gate: READY</p>
+            <p class="log-runstate">Last run: <b id="logRunState">not run yet</b></p>
+            <div id="logChecks"></div>
+            <p class="log-subhead">Run findings</p>
+            <div id="logRunFindings"></div>
+          </div>
+          <div class="log-card">
+            <h3>⭳ Save &amp; autosave <span>— the same status the menu bar shows</span></h3>
+            <span class="save-status" id="logSaveStatus" role="status" data-kind="loading">Loading save…</span>
+            <p class="log-note" style="margin-top:10px">Autosave overwrites its own live copy on every edit and says Saved only when that write has been read back and verified. Save As is separate: it writes a file you name and choose, and leaves the autosave alone.</p>
+            <p class="log-subhead">How the failure log refreshes</p>
+            <p class="log-note">Fix something and press <b style="color:#E7F2EA">Run</b> in Mechanics: the full check runs, and the log updates at the moment the test finishes — a fix that passes moves its entry to FIXED, and a check that fails shows up here as an OPEN entry with the same breakdown.</p>
+          </div>
+        </div>
+        <div class="flog-head log-flog-head">
+          <p class="label">Failure log — engineer’s breakdown</p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+            <div class="flog-filters log-filters" role="group" aria-label="Filter failures by status">
+              <button type="button" id="logFltAll" class="on f-all">All 41</button>
+              <button type="button" id="logFltOpen" class="f-open">Open 0</button>
+              <button type="button" id="logFltFixed" class="f-fixed">Fixed 41</button>
+            </div>
+            <button type="button" class="copy-btn copy-all" id="logCopyAll" title="Copy every entry currently shown (after the All / Open / Fixed filter) as clean plain text — paste it straight into Claude, Muse, Gemini, or any AI you choose for the fix">⧉ Copy all — visible log</button>
+          </div>
+        </div>
+        <p class="log-intro">Every failure in this conversation, broken down the engineer’s way — <b>who, what, when, where, why, how</b> — open failures first, so the work still to do is at the top. Same log as <span class="mono">emerald-node-failure-log.md</span> (2026-11-29), and the same entries the Inspector shows when the Troubleshoot node is selected. Read an entry, fix it where the <b>Where</b> points, follow the <b>How</b>. Taking a failure to another AI for the fix? Each entry carries a <b>Copy</b> button, and <b>Copy all</b> above takes the whole visible log — clean plain text, status and breakdown, that pastes straight into the AI of your choosing.</p>
+        <div id="logFailLog" aria-label="Failure log entries"></div>
+        <div class="log-card" style="margin-top:14px">
+          <h3>Activity log <span>— the same running log as the Benchmark panel</span></h3>
+          <div class="log" id="logActivity">preview — no orchestrator connected, nothing is live
+the log reports only what this page itself does
+waiting for Run…</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /tab-log -->
+
   <!-- MASTER OUTPUT IS NOT A TAB — the Master Output button (in the tab bar,
        and on the Face tab) opens the whole render window as its own separate
        window: live, the final face at 80% quality. Face stays a tab here. -->
@@ -687,18 +799,24 @@ waiting for Run…</div>
 <div id="cursorTip" role="status" hidden></div>
 
 <script>
+/* NODE BAR COLOURS — one colour per kind, from the project palette
+   first (forest #062e1d, alice green #00914f, sage #dce8dc, gold
+   #c9a24d, gold-bright #e8c97a), a distinct hue beyond it only where
+   kinds would otherwise collide. The watchdog keeps its red — it is
+   the gate. Light bars (gold, gold-bright, sage) carry a dark fg so
+   the header text stays readable on every colour. */
 var KINDS={
- layout:{glyph:"◆",color:"#059669",label:"Layout"},
- data:{glyph:"▦",color:"#D97706",label:"Data"},
- model:{glyph:"⬢",color:"#2563EB",label:"Model"},
+ layout:{glyph:"◆",color:"#00914F",label:"Layout"},
+ data:{glyph:"▦",color:"#E8C97A",fg:"#2A1F05",label:"Data"},
+ model:{glyph:"⬢",color:"#C9A24D",fg:"#2A1F05",label:"Model"},
  engine:{glyph:"⬣",color:"#475569",label:"Engine"},
  stage:{glyph:"▭",color:"#DB2777",label:"Stage"},
- party:{glyph:"♟",color:"#EA580C",label:"Party"},
- face:{glyph:"◐",color:"#0891B2",label:"Face"},
+ party:{glyph:"♟",color:"#D95204",label:"Party"},
+ face:{glyph:"◐",color:"#0E7490",label:"Face"},
  tool:{glyph:"✦",color:"#78716C",label:"Toolbox"},
- session:{glyph:"≡",color:"#4D7C0F",label:"Session"},
+ session:{glyph:"≡",color:"#DCE8DC",fg:"#22301F",label:"Session"},
  watch:{glyph:"⬟",color:"#DC2626",label:"Watchdog"},
- output:{glyph:"▶",color:"#064E3B",label:"Output"}
+ output:{glyph:"▶",color:"#062E1D",label:"Output"}
 };
 var NODES=[
  {id:"layout",kind:"layout",title:"Layout",x:28,y:78,big:true,desc:"Takes the Layout Board Readout and grows the graph. No input — it is the start.",ref:"layout-board-readout"},
@@ -710,7 +828,7 @@ var NODES=[
  {id:"face",kind:"face",title:"Face (HTML)",x:716,y:392,desc:"The HTML face inside the Tauri program shell — the window's own webview, no browser anywhere. Same language to same language.",ref:"alice-background"},
  {id:"toolbox",kind:"tool",title:"Toolbox",x:492,y:330,desc:"Every tool the model can call — 12 now, including the hardware scan tool.",ref:"12-tools"},
  {id:"session",kind:"session",title:"Session Table",x:268,y:392,desc:"Live session data while the preview is up and running.",ref:"session-live"},
- {id:"watchdog",kind:"watch",title:"Troubleshoot",x:470,y:478,w:232,desc:"Set at the end — the gate before the preview. Carries the failure log: {total} failures, each broken down who / what / when / where / why / how, open first. Select it to read the full log in the Inspector.",ref:"emerald-node-failure-log"},
+ {id:"watchdog",kind:"watch",title:"Troubleshoot",x:470,y:478,w:232,desc:"Set at the end — the gate before the preview. Gate only: the counts and the watchdog verdict live here. The full log — {total} entries, each broken down who / what / when / where / why / how, open first — lives in the Log tab.",ref:"emerald-node-failure-log"},
  {id:"output",kind:"output",title:"Output",x:952,y:228,big:true,desc:"The finished program. Every node links here. It runs last, always.",ref:"finished-program"}
 ];
 var WIRES=[["layout","benchmark"],["layout","model"],["benchmark","engine"],["model","engine"],["engine","stage"],["engine","party"],["stage","face"],["party","face"],["toolbox","engine"],["session","watchdog"],["engine","watchdog"],["watchdog","output"],["face","output"],["layout","output"]];
@@ -774,30 +892,120 @@ function allFailures(){ return FAILURES.concat(RUN_LOG); }
 function failuresOrdered(){ var a=allFailures(), o=a.filter(function(f){return f.s==="OPEN"}), x=a.filter(function(f){return f.s==="FIXED"}); return o.concat(x); }
 function failCounts(){ var a=allFailures(), o=a.filter(function(f){return f.s==="OPEN"}).length; return {open:o,fixed:a.length-o,total:a.length}; }
 function watchdogBodyHtml(n){
+  // GATE ROLE ONLY (Elaina, 2026-11-29): the node carries its
+  // description, its counts and its pass / fail status — the entry
+  // list and the full breakdown live in the Log tab, and the
+  // Inspector stays the detail view on the same data.
   var c=failCounts();
-  var rows=failuresOrdered().map(function(f){ return '<div class="nl-row"><span class="nl-n">#'+f.n+'</span><span class="nl-t">'+escHtml(f.t)+'</span><span class="nl-st '+(f.s==="OPEN"?"open":"fixed")+'">'+f.s+'</span></div>'; }).join("");
-  return '<p>'+escHtml(n.desc).split("{total}").join(c.total)+'</p><div class="watch-counts"><span class="c-open">'+c.open+' OPEN</span><span class="c-fixed">'+c.fixed+' FIXED</span><span class="c-src">full breakdown in the Inspector →</span></div><div class="node-loglist" title="Failure index — open first. Scroll for all '+c.total+'.">'+rows+'</div>';
+  return '<p>'+escHtml(n.desc).split("{total}").join(c.total)+'</p><div class="watch-counts"><span class="c-open">'+c.open+' OPEN</span><span class="c-fixed">'+c.fixed+' FIXED</span><span class="c-src">full log in the Log tab →</span></div>';
 }
 var failFilter="ALL";
-function renderFailLog(){
-  var host=document.getElementById("failLog"); if(!host) return;
-  var list=failuresOrdered().filter(function(f){ return failFilter==="ALL"||f.s===failFilter; });
-  host.innerHTML=list.map(function(f){
-    return '<article class="fentry '+(f.s==="OPEN"?"open":"fixed")+'">'
-      +'<div class="fentry-head"><span class="fnum">#'+f.n+'</span><h4>'+escHtml(f.t)+'</h4><span class="fstatus '+(f.s==="OPEN"?"open":"fixed")+'">'+f.s+'</span></div>'
-      +'<dl>'
-      +'<div><dt>Who</dt><dd>'+escHtml(f.who)+'</dd></div>'
-      +'<div><dt>What</dt><dd>'+escHtml(f.what)+'</dd></div>'
-      +'<div><dt>When</dt><dd>'+escHtml(f.when)+'</dd></div>'
-      +'<div><dt>Where</dt><dd>'+escHtml(f.where)+'</dd></div>'
-      +'<div><dt>Why</dt><dd>'+escHtml(f.why)+'</dd></div>'
-      +'<div><dt>How</dt><dd class="how">'+escHtml(f.how)+'</dd></div>'
-      +'</dl></article>';
-  }).join("");
+/* COPY — plain text for another AI. One entry, or the whole visible
+   log, as clean text: number, title, status, then the six fields
+   labelled in caps. No markup, so it pastes straight into Claude,
+   Muse, Gemini — whichever AI the user chooses for the fix. */
+function failEntryText(f){
+  return '#'+f.n+' '+f.t+' — '+f.s+'\n'
+    +'WHO: '+f.who+'\n'
+    +'WHAT: '+f.what+'\n'
+    +'WHEN: '+f.when+'\n'
+    +'WHERE: '+f.where+'\n'
+    +'WHY: '+f.why+'\n'
+    +'HOW: '+f.how;
+}
+function failLogText(list){
   var c=failCounts();
-  [["fltAll","ALL","All "+c.total],["fltOpen","OPEN","Open "+c.open],["fltFixed","FIXED","Fixed "+c.fixed]].forEach(function(p){ var b=document.getElementById(p[0]); if(b){ b.classList.toggle("on",failFilter===p[1]); b.textContent=p[2]; } });
+  var scope=failFilter==="ALL"?"All":(failFilter==="OPEN"?"Open only":"Fixed only");
+  var head='Emerald Node — failure log ('+scope+' · '+list.length+' of '+c.total+' entries · '+c.open+' OPEN · '+c.fixed+' FIXED)';
+  return head+'\n\n'+list.map(failEntryText).join('\n\n---\n\n');
+}
+function copyPlainText(text,btn,doneMsg){
+  function feedback(){
+    if(btn){ var old=btn.dataset.label||btn.textContent; btn.dataset.label=old; btn.textContent='Copied ✓'; setTimeout(function(){ btn.textContent=btn.dataset.label||old; },1600); }
+    if(doneMsg) log(doneMsg);
+  }
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(ok) feedback(); else if(btn){ btn.textContent='Copy failed — select & copy by hand'; setTimeout(function(){ if(btn.dataset.label) btn.textContent=btn.dataset.label; },2200); }
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(feedback,fallback);
+  } else fallback();
+}
+function failEntryHtml(f,withCopy){
+  return '<article class="fentry '+(f.s==="OPEN"?"open":"fixed")+'">'
+    +'<div class="fentry-head"><span class="fnum">#'+f.n+'</span><h4>'+escHtml(f.t)+'</h4><span class="fstatus '+(f.s==="OPEN"?"open":"fixed")+'">'+f.s+'</span>'
+    +(withCopy?'<button type="button" class="copy-btn" data-copy-entry="'+f.n+'" title="Copy this entry as clean plain text — status plus who / what / when / where / why / how — ready to paste into Claude, Muse, Gemini, or any AI you choose for the fix">⧉ Copy</button>':'')
+    +'</div>'
+    +'<dl>'
+    +'<div><dt>Who</dt><dd>'+escHtml(f.who)+'</dd></div>'
+    +'<div><dt>What</dt><dd>'+escHtml(f.what)+'</dd></div>'
+    +'<div><dt>When</dt><dd>'+escHtml(f.when)+'</dd></div>'
+    +'<div><dt>Where</dt><dd>'+escHtml(f.where)+'</dd></div>'
+    +'<div><dt>Why</dt><dd>'+escHtml(f.why)+'</dd></div>'
+    +'<div><dt>How</dt><dd class="how">'+escHtml(f.how)+'</dd></div>'
+    +'</dl></article>';
+}
+function renderFailLog(){
+  // ONE SOURCE, EVERY VIEW: the Inspector list (#failLog) and the
+  // Log tab list (#logFailLog) are both rendered here, from the same
+  // merged data (FAILURES + RUN_LOG via failuresOrdered/failCounts)
+  // and the same shared filter — neither view holds its own copy of
+  // the data, and a refresh after a Run updates both at once. Only
+  // the Log tab's entries carry Copy buttons: the tab is where a
+  // failure is picked up and taken to another AI.
+  var list=failuresOrdered().filter(function(f){ return failFilter==="ALL"||f.s===failFilter; });
+  var host=document.getElementById("failLog"); if(host) host.innerHTML=list.map(function(f){ return failEntryHtml(f,false); }).join("");
+  var logHost=document.getElementById("logFailLog"); if(logHost) logHost.innerHTML=list.map(function(f){ return failEntryHtml(f,true); }).join("");
+  var c=failCounts();
+  [["fltAll","ALL","All "+c.total],["fltOpen","OPEN","Open "+c.open],["fltFixed","FIXED","Fixed "+c.fixed],["logFltAll","ALL","All "+c.total],["logFltOpen","OPEN","Open "+c.open],["logFltFixed","FIXED","Fixed "+c.fixed]].forEach(function(p){ var b=document.getElementById(p[0]); if(b){ b.classList.toggle("on",failFilter===p[1]); b.textContent=p[2]; } });
+  var lc=document.getElementById("logCounts");
+  if(lc) lc.innerHTML='<span class="log-count-pill open">'+c.open+' OPEN</span><span class="log-count-pill fixed">'+c.fixed+' FIXED</span><span class="log-count-pill total">'+c.total+' entries</span>';
+  var ca=document.getElementById("logCopyAll");
+  if(ca){ ca.dataset.label='⧉ Copy all — '+list.length+' visible'; if(ca.textContent.indexOf('Copied')!==0) ca.textContent=ca.dataset.label; }
+  if(typeof renderLogWatch==="function") renderLogWatch();
 }
 function setFailFilter(f){ failFilter=f; renderFailLog();  }
+/* ===== LOG TAB — THE OTHER LOG ITEMS, FROM THE SAME SOURCES =====
+   The watchdog section mirrors the last result updateWatchdog()
+   computed (cached in lastWatchResult — the same checks object the
+   Mechanics panel and the gate read), the last-run line reads
+   lastRunState, and the run-findings list reads RUN_LOG itself:
+   those entries are the very entries counted in the failure log
+   above, shown compactly — not a second set of entries. */
+var lastWatchResult=null;
+function renderLogWatch(){
+  var gate=document.getElementById("logGateStatus");
+  if(gate){
+    if(lastWatchResult) gate.textContent=lastWatchResult.ok?"Watchdog gate: PASSED ✓":"Watchdog gate: FAILED ✗ — "+lastWatchResult.failures.join(", ");
+    else { var gp=document.getElementById("gatePill"); if(gp) gate.textContent=gp.textContent; }
+  }
+  var run=document.getElementById("logRunState");
+  if(run) run.textContent=(typeof lastRunState!=="undefined"&&lastRunState)?lastRunState:"not run yet";
+  var host=document.getElementById("logChecks");
+  if(host){
+    if(lastWatchResult){
+      host.innerHTML=Object.keys(RUN_CHECK_INFO).map(function(k){
+        var ok=!!lastWatchResult.checks[k];
+        return '<div class="log-check'+(ok?"":" fail")+'"><i>'+(ok?"✓":"✗")+'</i><span class="lc-label">'+escHtml(RUN_CHECK_INFO[k].label)+'</span><span class="fstatus '+(ok?"fixed":"open")+'">'+(ok?"PASSED":"FAILED")+'</span></div>';
+      }).join("");
+    } else {
+      host.innerHTML='<p class="log-note">No watchdog result yet in this view — the outcomes land here the moment the checks run.</p>';
+    }
+  }
+  var rf=document.getElementById("logRunFindings");
+  if(rf){
+    if(!RUN_LOG.length){
+      rf.innerHTML='<p class="log-note">No run findings yet — when a Run check fails, its entry appears here and in the failure log below (the same entry, one source); when a later Run passes that check, it flips to FIXED in both places.</p>';
+    } else {
+      rf.innerHTML=RUN_LOG.map(function(f){ return '<div class="nl-row"><span class="nl-n">#'+f.n+'</span><span class="nl-t">'+escHtml(f.t)+'</span><span class="nl-st '+(f.s==="OPEN"?"open":"fixed")+'">'+f.s+'</span></div>'; }).join("");
+    }
+  }
+}
 /* ===== RUN → LOG REFRESH (Elaina, 2026-11-29: "lets have run refresh
    the log after test") =====
    When Run finishes its staged test, the Troubleshoot log refreshes:
@@ -1009,7 +1217,7 @@ function applyView(){
 function renderPalette(){
   var order=["layout","model","stage","party","face","data","engine","tool","session","watch","output"];
   document.getElementById("palette").innerHTML=order.map(function(k){
-    var d=KINDS[k]; return '<button class="pal-item" data-kind="'+k+'"><span class="pal-glyph" style="background:'+d.color+'">'+d.glyph+'</span><span><b>'+d.label+'</b><small>Tap to add to canvas</small></span></button>';
+    var d=KINDS[k]; return '<button class="pal-item" data-kind="'+k+'"><span class="pal-glyph" style="background:'+d.color+(d.fg?';color:'+d.fg:'')+'">'+d.glyph+'</span><span><b>'+d.label+'</b><small>Tap to add to canvas</small></span></button>';
   }).join("");
   document.querySelectorAll("#palette .pal-item").forEach(function(b){ b.addEventListener("click",function(){ addNode(b.dataset.kind); }); });
   document.getElementById("miniDots").innerHTML=NODES.map(function(n){return '<i style="background:'+KINDS[n.kind].color+'"></i>'}).join("");
@@ -1024,7 +1232,7 @@ function renderNodes(){
     if(n.w) el.style.width=n.w+"px"; if(n.h) el.style.minHeight=n.h+"px";
     var ports = (n.id==="layout") ? '<span class="port out" title="Out — drag toward another node; drop anywhere on it and the wire snaps to its In port"></span>' : '<span class="port in" title="In — drag from here back toward the node that should feed this one; or a wire dropped anywhere on this node snaps to this port"></span>'+(n.id==="output" ? '' : '<span class="port out" title="Out — drag toward another node; drop anywhere on it and the wire snaps to its In port"></span>');
     var isWatch=(n.id==="watchdog");
-    el.innerHTML=ports+'<div class="node-head" style="background:'+k.color+'"><span class="glyph">'+k.glyph+'</span>'+escHtml(n.title)+'<span class="kind">'+k.label+'</span></div><div class="node-body">'+(isWatch?watchdogBodyHtml(n):'<p>'+escHtml(n.desc)+'</p>')+'</div><div class="node-foot"><span>'+(isWatch?("▲ "+failCounts().open+" OPEN · "+failCounts().fixed+" FIXED"):"● Idle")+'</span><span class="mono" style="font-size:10px;color:#94A3B8">'+escHtml(n.id)+'</span></div><span class="node-resize" title="Drag to resize — exact size shown live; with Snap on its edges line up with the other nodes, off it is free"></span><span class="size-tag" hidden></span>';
+    el.innerHTML=ports+'<div class="node-head" style="background:'+k.color+';color:'+(k.fg||'#FFFFFF')+'"><span class="glyph"'+(k.fg?' style="background:rgba(0,0,0,.13)"':'')+'>'+k.glyph+'</span>'+escHtml(n.title)+'<span class="kind">'+k.label+'</span></div><div class="node-body">'+(isWatch?watchdogBodyHtml(n):'<p>'+escHtml(n.desc)+'</p>')+'</div><div class="node-foot"><span>'+(isWatch?("▲ "+failCounts().open+" OPEN · "+failCounts().fixed+" FIXED"):"● Idle")+'</span><span class="mono" style="font-size:10px;color:#94A3B8">'+escHtml(n.id)+'</span></div><span class="node-resize" title="Drag to resize — exact size shown live; with Snap on its edges line up with the other nodes, off it is free"></span><span class="size-tag" hidden></span>';
     if(isWatch){ var ll=el.querySelector(".node-loglist"); if(ll) ll.addEventListener("pointerdown",function(e){ e.stopPropagation(); }); }
     el.addEventListener("click",function(e){
       if(armedFrom && armedFrom!==n.id){ var a=armedFrom; disarmPort(); tryConnect(a,n.id,e.clientX,e.clientY); }
@@ -1254,6 +1462,7 @@ function selectNode(id){
   selected=id; var k=KINDS[n.kind]||KINDS.data;
   document.querySelectorAll(".node").forEach(function(e){e.classList.toggle("selected",e.id==="node-"+id)});
   document.getElementById("inspHead").style.background=k.color;
+  document.getElementById("inspHead").style.color=k.fg||"#FFFFFF";
   document.getElementById("inspTitle").textContent=n.title;
   document.getElementById("inspSub").textContent=k.label+" node · "+(n.big?"Major mass — start / end":"Standard mass · 176px · 8px unit");
   document.getElementById("inspDesc").textContent= id==="watchdog" ? n.desc.split("{total}").join(failCounts().total) : n.desc;
@@ -1302,7 +1511,7 @@ function toggleSil(){
   document.getElementById("silBtn").classList.toggle("active",on);
   log(on?"silhouette test ON — detail removed, kinds still read apart":"silhouette test OFF");
 }
-function log(msg){ var el=document.getElementById("log"); el.textContent+="\n"+msg; el.scrollTop=el.scrollHeight; }
+function log(msg){ var el=document.getElementById("log"); if(el){ el.textContent+="\n"+msg; el.scrollTop=el.scrollHeight; } var la=document.getElementById("logActivity"); if(la){ la.textContent+="\n"+msg; la.scrollTop=la.scrollHeight; } }
 function winMsg(m){ log("window: "+m+" — in the shipped program the Tauri shell handles this natively; the face never sees it"); }
 function menuMsg(m){ log("menu: "+m+" — a native program menu, handled by the shell; actions route to the Rust orchestrator"); }
 function scanHW(){
@@ -1458,6 +1667,8 @@ function updateWatchdog(){
   document.getElementById("gatePill").textContent= ok?"Watchdog gate: PASSED ✓":"Watchdog gate: FAILED ✗ — "+failures.join(", ");
   var warn=document.getElementById("rowWarn");
   if(warn){ var probs=rowHeightProblems(), tprobs=rowTotalProblems(); warn.innerHTML= (probs.length||tprobs.length)? '<div class="warnbox">⚠ '+(probs.length?('Row heights do not match: '+escHtml(probs.join(" · "))+'. '):"")+(tprobs.length?('Row totals are not 100%: '+escHtml(tprobs.join(" · "))+'. '):"")+'The watchdog will block the run until this is fixed.</div>' : '<div class="okbox">Row heights match ✓ and every row totals 100% ✓.</div>'; }
+  lastWatchResult={ok:ok,failures:failures,checks:checks};
+  if(typeof renderLogWatch==="function") renderLogWatch();
   if(typeof syncRender==="function") syncRender();
   return {ok:ok,failures:failures,checks:checks};
 }
@@ -1509,19 +1720,21 @@ function runDemo(){
 var curTab="mechanics";
 function showTab(name){
   curTab=name;
-  var tabs={mechanics:"tabBtnMechanics",face:"tabBtnFace"};
+  var tabs={mechanics:"tabBtnMechanics",face:"tabBtnFace",log:"tabBtnLog"};
   Object.keys(tabs).forEach(function(t){
     // A popped-out panel lives in its own window and stays visible
     // there — the tab switch only hides panels that are home.
     if(!popState[t]){ var p=panelEl(t); if(p) p.hidden = t!==name; }
     var btn=document.getElementById(tabs[t]);
-    btn.classList.toggle("active", t===name);
-    btn.setAttribute("aria-selected", t===name?"true":"false");
+    if(btn){ btn.classList.toggle("active", t===name); btn.setAttribute("aria-selected", t===name?"true":"false"); }
   });
   // A hidden board cannot be measured (offsets read 0), so showing the
   // Face tab re-renders the board and the auto height is re-measured
   // against the real, visible layout.
   if(name==="face" && typeof renderBoard==="function") renderBoard();
+  // Showing the Log tab re-renders every log view from its source, so
+  // it always opens on the current log — never a stale snapshot.
+  if(name==="log" && typeof renderFailLog==="function") renderFailLog();
   window.scrollTo(0,0);
 }
 function gotoTab(name){
@@ -2563,6 +2776,10 @@ function setSaveStatus(kind,text){
   if(el){ el.textContent=text; el.setAttribute("data-kind",kind); }
   var pill=document.getElementById("faceSavePill");
   if(pill) pill.textContent=text;
+  // The Log tab's save notice is this same status, mirrored — one
+  // source (this call), never a separately kept copy.
+  var ls=document.getElementById("logSaveStatus");
+  if(ls){ ls.textContent=text; ls.setAttribute("data-kind",kind); }
 }
 /* Write the envelope to storage and PROVE it landed: read it straight
    back and check the fields that identify this exact write. Returns
@@ -2765,7 +2982,7 @@ function applyEnvelope(env){
   if(typeof ed.zoom==="number"&&ed.zoom>=20&&ed.zoom<=110) __restoredZoom=ed.zoom;
   if(ed.renderCF&&typeof ed.renderCF==="object"){ RENDER_CF={}; Object.keys(ed.renderCF).forEach(function(k){ var v=parseInt(ed.renderCF[k],10); if(isFinite(v)&&v>=0) RENDER_CF[String(k)]=v; }); }
   if(typeof ed.lastRunState==="string") lastRunState=ed.lastRunState;
-  return (ed.tab==="face"||ed.tab==="mechanics")?ed.tab:null;
+  return (ed.tab==="face"||ed.tab==="mechanics"||ed.tab==="log")?ed.tab:null;
 }
 /* LOAD — runs once at startup against the stored autosave, and again
    (via applyEnvelope) whenever a file is Opened. Returns the tab to
@@ -2870,6 +3087,7 @@ function bindUI(){
   document.getElementById("openFileInput").addEventListener("change",function(){ openEnvelopeFile(this.files&&this.files[0]); this.value=""; });
   document.getElementById("tabBtnMechanics").addEventListener("click",function(){ gotoTab("mechanics"); });
   document.getElementById("tabBtnFace").addEventListener("click",function(){ gotoTab("face"); });
+  document.getElementById("tabBtnLog").addEventListener("click",function(){ gotoTab("log"); });
   document.getElementById("masterOutBtn").addEventListener("click",openRender);
   document.getElementById("popMechBtn").addEventListener("click",function(){ popOut("mechanics"); });
   document.querySelectorAll("[data-render]").forEach(function(b){ b.addEventListener("click",openRender); });
@@ -2896,7 +3114,7 @@ function bindUI(){
     });
   }
   document.querySelector(".tabbar").addEventListener("keydown",function(e){
-    var order=["mechanics","face"];
+    var order=["mechanics","face","log"];
     var cur=order.filter(function(t){return !document.getElementById("tab-"+t).hidden})[0]||"mechanics";
     var i=order.indexOf(cur);
     if(e.key==="ArrowRight") showTab(order[(i+1)%order.length]);
@@ -2929,6 +3147,20 @@ function bindUI(){
   document.getElementById("addRelBtn").addEventListener("click",addRel);
   document.getElementById("sendBtn").addEventListener("click",sendReadout);
   document.getElementById("wireDelBtn").addEventListener("click",deleteSelectedWire);
+  document.getElementById("logFltAll").addEventListener("click",function(){ setFailFilter("ALL"); });
+  document.getElementById("logFltOpen").addEventListener("click",function(){ setFailFilter("OPEN"); });
+  document.getElementById("logFltFixed").addEventListener("click",function(){ setFailFilter("FIXED"); });
+  document.getElementById("logCopyAll").addEventListener("click",function(){
+    var list=failuresOrdered().filter(function(f){ return failFilter==="ALL"||f.s===failFilter; });
+    copyPlainText(failLogText(list),this,"log tab: copied the visible log — "+list.length+" entries as plain text, ready to paste into any AI");
+  });
+  document.getElementById("logFailLog").addEventListener("click",function(e){
+    var btn=e.target&&e.target.closest?e.target.closest("[data-copy-entry]"):null;
+    if(!btn) return;
+    var n=parseInt(btn.getAttribute("data-copy-entry"),10);
+    var entry=null; allFailures().forEach(function(f){ if(f.n===n) entry=f; });
+    if(entry) copyPlainText(failEntryText(entry),btn,"log tab: copied failure #"+entry.n+" — plain text, ready to paste into any AI");
+  });
   document.getElementById("fltAll").addEventListener("click",function(){ setFailFilter("ALL"); });
   document.getElementById("fltOpen").addEventListener("click",function(){ setFailFilter("OPEN"); });
   document.getElementById("fltFixed").addEventListener("click",function(){ setFailFilter("FIXED"); });
